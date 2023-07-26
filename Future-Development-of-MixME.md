@@ -13,6 +13,10 @@ A list of features to be added to MixME:
  - _multi-stock/multi-fleet assessment_ - Currently, stock observations are strictly FLStocks. Extend to allow for observations of FLBiols and FLFisheries.
  - _multi-stock management_ - Currently, management is on a stock-by-stock basis. Add a label that allows for the collective management of multiple stocks. This should affect HCR and Implementation System modules.
 
+## Operating Model / Management Procedure conditioning
+
+ - _helper function to check objects_ - Check for issues in the content and structure of inputs 
+
 ## Results analysis
 
  - _check fwd optimisation_ - A function that takes MixME simulation outputs and check whether the optimisation targets are hit for each fleet in each iteration.
