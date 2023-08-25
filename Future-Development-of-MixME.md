@@ -7,6 +7,7 @@ A list of features to be added to MixME:
  - _implementation error_ - Allow systematic bias in implementation of catch advice
  - _effort-based management_ - Allow for F-based advice in stock projections
  data-limited stocks - Allow for additional population dynamics in the operating model (biomass-dynamics, fixed population)
+ - _spatial division of catches_ - Allow for different stock dynamics, catchabilities, discarding behaviour, etc. in different areas.
 
 ## Management Procedures
 
