@@ -4,7 +4,8 @@ There's a lot of flexibility here. At its simplest, management can be completely
 
 <figure>
   <img src="https://github.com/CefasRepRes/MixME/assets/80705633/1cebde3c-f7aa-450b-9305-2f9b76064b60" alt="Fig1_MSEschematic"/>
-  <figcaption>Schematic of the Management Strategy Evaluation simulation loop.</figcaption>
+  <figcaption>*Schematic of the Management Strategy Evaluation simulation loop.*</figcaption>
 </figure>
+
 
 The performance of HCR-based management does not only depend on the suitability of the HCR, but also the accuracy of stock and fishery observations, the accuracy of stock status estimation, and any error in the implementation of management advice that leads to deviations from the catch target. These additional complexities are all features that can be built into your simulation!
