@@ -7,5 +7,9 @@ There's a lot of flexibility here. At its simplest, management can be completely
   <figcaption><I>Schematic of the Management Strategy Evaluation simulation loop.</I></figcaption>
 </figure>
 
-   
 The performance of HCR-based management does not only depend on the suitability of the HCR, but also the accuracy of stock and fishery observations, the accuracy of stock status estimation, and any error in the implementation of management advice that leads to deviations from the catch target. These additional complexities are all features that can be built into your simulation!
+
+The management procedures in MixME is modular, which allows for plenty of flexibility.
+* Stock estimation
+* Harvest control rules
+* Advice
