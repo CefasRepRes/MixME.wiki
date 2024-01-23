@@ -1,12 +1,19 @@
-User Manual
+**User Manual**
 1. [Conditioning a simple Operating Model](https://github.com/CefasRepRes/MixME/wiki/Conditioning-a-simple-Operating-Model)
-2. ...
-3. ...
+2. [Conditioning a simple mixed fisheries Operating Model]
+3. [Exploring simulation outputs]
+4. [Management - Constant catch]
+5. [Management - Constant fishing mortality]
+6. [Management - Harvest control rule]
 
-Technical Manual
+**Technical Manual**
 1. [Introduction to MixME](https://github.com/CefasRepRes/MixME/wiki/Introduction-to-MixME)
 2. [MixME simulation loop]
-3. [Observation error model]
+3. [Operating model]
+4. [Observation error model]
+5. [Stock estimation module]
+6. [Harvest control rule module]
+7. [Advice implementation module]
 
-MixME Development
+**MixME Development**
 * [Future-Development-of-MixME](https://github.com/CefasRepRes/MixME/wiki/Future-Development-of-MixME)
