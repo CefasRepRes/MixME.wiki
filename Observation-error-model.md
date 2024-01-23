@@ -18,8 +18,12 @@ In MixME, observation error is pre-sampled
 
 # Methods
 
-The OEM is applied iteratively over each stock and returns either a combined stock-fishery object (`FLStock`) or a fleet resolved structure (`FLBiol` and `FLFisheries`). 
+The OEM is applied iteratively over each stock. This imposes the constraint that observations of one stock cannot depend on the observations of another stock. This assumption is probably fine for the vast, vast majority of mixed fisheries MSE.
 
-At this point, we need to consider the argument *use_stk_oem*. If `TRUE`, then 
+At this point, we need to consider the argument *use_stk_oem*. If `TRUE`, then a user-supplied OEM observation object is populated with observed historical landings and discards (and hence overall catches). If `FALSE`, then the observation structure is directly derived from the Operating Model (OM).
+
+The value of supplying an OEM observation structure is that biological parameters (individual stock, landings and discards mean weights-at-age, proportion mature-at-age, and instantaneous natural mortality-at-age), which are not dynamically observed within the simulation, can differ from the true parameter values.
+
+Important note: supplying an OEM observation structure is currently the only way of specifying an `FLStock` observation structure.
 
 # Outputs
