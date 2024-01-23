@@ -8,7 +8,7 @@
 
 **Technical Manual**
 1. [Introduction to MixME](https://github.com/CefasRepRes/MixME/wiki/Introduction-to-MixME)
-2. [MixME simulation loop]
+2. [MixME simulation loop](https://github.com/CefasRepRes/MixME/wiki/MixME-simulation-loop)
 3. [Operating model]
 4. [Observation error model]
 5. [Stock estimation module]
