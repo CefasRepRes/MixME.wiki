@@ -6,7 +6,7 @@ We've already introduced the general structure of the OEM input object [here](ht
 
 ## Observation structure
 
-The *observations* slot of the OEM
+The *observations* slot of the OEM contains elements for stocks (*stk*) and indices (*idx*).
 
 Scientific survey indices may be age-structured or a lump of biomass.
 
@@ -18,6 +18,8 @@ In MixME, observation error is pre-sampled
 
 # Methods
 
-The OEM is applied iteratively over each stock. 
+The OEM is applied iteratively over each stock and returns either a combined stock-fishery object (`FLStock`) or a fleet resolved structure (`FLBiol` and `FLFisheries`). 
+
+At this point, we need to consider the argument *use_stk_oem*. If `TRUE`, then 
 
 # Outputs
