@@ -18,7 +18,7 @@ library(MixME)
 data("singlestock_MixME_om")
 ```
 
-In case anyone is interested, this is haddock (*Melanogrammus aeglefinus*) and we have stock and catch data for the years 1993 - 2019. These stock and catch data are age-structured and stored in separate FLR objects. The key stock information is stored within slots (numbers *n*, natural mortality *m*, stock mean individual weight *wt* and proportion mature *mat*) in a named `FLBiol` object (*had*), which is in turn nested in a named `FLBiols` object (*stks*). The catch information (landings numbers *landings.n*, landings mean individual weight *landings.wt*, discards numbers *discards.n*, discards mean individual weight *discards.wt*, selectivity *catch.sel* and catchability *catch.q*) are stored as an `FLFisheries` object. 
+In case anyone is interested, this is haddock (*Melanogrammus aeglefinus*) and we have stock and catch data for the years 1993 - 2019. These stock and catch data are age-structured and stored in separate FLR objects. The key stock information is stored within slots (numbers **n**, natural mortality **m**, stock mean individual weight **wt** and proportion mature **mat**) in a named `FLBiol` object (**had**), which is in turn nested in a named `FLBiols` object (**stks**). The catch information (landings numbers **landings.n**, landings mean individual weight **landings.wt**, discards numbers **discards.n**, discards mean individual weight **discards.wt**, selectivity **catch.sel** and catchability **catch.q**) are stored as an `FLFisheries` object. 
 
 This hierarchical structure is extremely convenient because we can nest multiple stocks 
 
