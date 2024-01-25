@@ -18,11 +18,19 @@ library(MixME)
 data("singlestock_MixME_om")
 ```
 
-In case anyone is interested, this is haddock (*Melanogrammus aeglefinus*) and we have stock and catch data for the years 1993 - 2019. These stock and catch data are stored in separate objects. The stock information () are stored as an `FLBiols` object. The catch information () are stored as an `FLFisheries` object.
+In case anyone is interested, this is haddock (*Melanogrammus aeglefinus*) and we have stock and catch data for the years 1993 - 2019. These stock and catch data are age-structured and stored in separate FLR objects. The key stock information is stored within slots (numbers *n*, natural mortality *m*, stock mean individual weight *wt* and proportion mature *mat*) in a named `FLBiol` object (*had*), which is in turn nested in a named `FLBiols` object (*stks*). The catch information (landings numbers *landings.n*, landings mean individual weight *landings.wt*, discards numbers *discards.n*, discards mean individual weight *discards.wt*, selectivity *catch.sel* and catchability *catch.q*) are stored as an `FLFisheries` object. 
+
+This hierarchical structure is extremely convenient because we can nest multiple stocks 
 
 ```{r}
-class(singlestock_MixME_om)
-dimnames(singlestock_MixME_om)
+## A list of stks (FLBiols) and flts (FLFisheries)
+summary(singlestock_MixME_om)
+
+## Dimensions for each stock and fleet
+summary(singlestock_MixME_om$stks)
+summary(singlestock_MixME_om$flts)
 ```
+
+It's 
 
 This dataset is now conditioned and ready to run, but we're going to first look at some of the inputs.
