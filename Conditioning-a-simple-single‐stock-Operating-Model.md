@@ -18,9 +18,9 @@ library(MixME)
 data("singlestock_MixME_om")
 ```
 
-In case anyone is interested, this is haddock (*Melanogrammus aeglefinus*) and we have stock and catch data for the years 1993 - 2019. These stock and catch data are age-structured and stored in separate FLR objects. The key stock information is stored within slots (numbers **n**, natural mortality **m**, stock mean individual weight **wt** and proportion mature **mat**) in a named `FLBiol` object (**had**), which is in turn nested in a named `FLBiols` object (**stks**). The catch information (landings numbers **landings.n**, landings mean individual weight **landings.wt**, discards numbers **discards.n**, discards mean individual weight **discards.wt**, selectivity **catch.sel** and catchability **catch.q**) are stored as an `FLFisheries` object. 
+In case anyone is interested, this is haddock (*Melanogrammus aeglefinus*) and we have stock and catch data for the years 1993 - 2019. These stock and catch data are age-structured and stored in separate FLR objects. The key stock information is stored within slots (numbers **n**, natural mortality **m**, stock mean individual weight **wt** and proportion mature **mat**) in a named `FLBiol` object (**had**), which is in turn nested in a named `FLBiols` object (**stks**). The catch information (landings numbers **landings.n**, landings mean individual weight **landings.wt**, discards numbers **discards.n**, discards mean individual weight **discards.wt**, selectivity **catch.sel** and catchability **catch.q**) are stored as a named `FLCatch` (**had**) in a named `FLFishery` (**fleet**) that is in turn nested in a named `FLFisheries` object (**flts**). 
 
-This hierarchical structure is extremely convenient because we can nest multiple stocks 
+This hierarchical structure is extremely convenient because we can nest multiple stocks and fleets. An important note - stocks and their corresponding fleet catches must share same name. In this case both our stock and catch object are called **had**. 
 
 ```{r}
 ## A list of stks (FLBiols) and flts (FLFisheries)
