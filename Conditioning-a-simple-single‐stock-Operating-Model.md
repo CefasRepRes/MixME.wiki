@@ -20,8 +20,6 @@ data("singlestock_MixME_om")
 
 In case anyone is interested, this is haddock (*Melanogrammus aeglefinus*) and we have stock and catch data for the years 1993 - 2019. These stock and catch data are age-structured and stored in separate FLR objects. The key stock information is stored within slots (numbers **n**, natural mortality **m**, stock mean individual weight **wt** and proportion mature **mat**) in a named `FLBiol` object (**had**), which is in turn nested in a named `FLBiols` object (**stks**). The catch information (landings numbers **landings.n**, landings mean individual weight **landings.wt**, discards numbers **discards.n**, discards mean individual weight **discards.wt**, selectivity **catch.sel** and catchability **catch.q**) are stored as a named `FLCatch` (**had**) in a named `FLFishery` (**fleet**) that is in turn nested in a named `FLFisheries` object (**flts**). 
 
-This hierarchical structure is extremely convenient because we can nest multiple stocks and fleets. An important note - stocks and their corresponding fleet catches must share same name. In this case both our stock and catch object are called **had**. 
-
 ```{r}
 ## A list of stks (FLBiols) and flts (FLFisheries)
 summary(singlestock_MixME_om)
@@ -31,6 +29,25 @@ summary(singlestock_MixME_om$stks)
 summary(singlestock_MixME_om$flts)
 ```
 
-It's 
+This hierarchical structure is extremely convenient because we can nest multiple stocks and fleets. A few important points:
+1. Stocks and their corresponding fleet catches must share same name. In this case both our stock and catch object are called **had**. 
+2. By default, the catchability slot in an `FLCatch` does not have a year dimension. This is easily modified, and MixME expects that catchability can be indexed by year.
+3. A parameterised stock-recruit model must be available from the **rec** slot of the stock `FLBiol`.
+
+```{r}
+## Check catchability dimensions
+dim(catch.q(singlestock_MixME_om$flts$fleet$had))
+
+## Check stock-recruit relationship
+singlestock_MixME_om$stks$had@rec
+```
+
+The good news is that we have most of the basic structure for our operating model. This basic structure remains the same irrespective of whether we are modelling 1 or 100 stock and fleets. 
+
+There are a few steps left before we have an operating model that we can pass to MixME:
+1. Estimate historic quota-share for our single fleet
+2. Project stock *n* years into the future
+3. Calculate stock numbers in initial year
+4. Generate an observation error model
 
 This dataset is now conditioned and ready to run, but we're going to first look at some of the inputs.
