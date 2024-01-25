@@ -1,5 +1,5 @@
 **Tutorials**
-1. [Conditioning a simple Operating Model](https://github.com/CefasRepRes/MixME/wiki/Conditioning-a-simple-Operating-Model)
+1. [Conditioning a simple Operating Model](https://github.com/CefasRepRes/MixME/wiki/Conditioning-a-simple-single-stock-Operating-Model)
 2. [Exploring simulation outputs](https://github.com/CefasRepRes/MixME/wiki/Exploring-simulation-outputs)
 3. [Conditioning a simple mixed fishery Operating Model](https://github.com/CefasRepRes/MixME/wiki/Conditioning-a-simple-mixed-fishery-Operating-Model)
 4. [Management - Constant catch]
