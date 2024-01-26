@@ -81,9 +81,9 @@ Future parameter values are often estimated from historical values. The easiest 
 The stock parameters that we need to project are natural mortality, proportion mature, and stock mean individual weights. The fleet parameters that we need to project for each stock catch are the landings and discards mean individual weights, catch selection, proportion of catch retained (also known as the landed fraction), catchability and quota-share.
 
 MixME has a function that will carry out this parameter projection. You might expect that some parameters covary in time and should therefore be estimated over identical time-scales. And you would be right! The function implicitly defines three groups of parameters:
-* All stock parameters, landings and discards mean individual weights and landed fraction (wts.nyears)
-* Catchability and catch selection (sel.nyears[^1])
-* Quota-share (qs.nyears)
+* All stock parameters, landings and discards mean individual weights and landed fraction (*wts.nyears*)
+* Catchability and catch selection (*sel.nyears*[^1])
+* Quota-share (*qs.nyears*)
 
 For simplicity, we take the average parameter value over the most recent 3 years for all parameters.
 
@@ -108,36 +108,107 @@ singlestock_MixME_om$flts <- out$flts
 
 # Calculate stock numbers in initial year
 
+The stock numbers slot (*n*) contains the numbers for each age class at the beginning of the year. MixME needs to know what the stock numbers are at the beginning of the first simulation year to project the stock given some target catch.
 
+The good news is that we have all the data we need to calculate this. We know what the numbers at the beginning of 2019 were, we know the natural mortality and fishing mortality rates in 2019, and we have a parameterised stock-recruit model to estimate recruitment. The easiest way to calculate the 2020 stock numbers is via a 1-year short-term forecast using the FLasher package. We don't actually care about the forecast target here because the 2020 numbers are calculated from existing numbers (rather than a defined target).
 
 ```{r}
+## Initial simulation year
+iy <- 2020
+
+## Create an arbitrary forecast target for each fishery
 ctrlArgs <- lapply(1:length(singlestock_MixME_om$flts), function(x) {
   list(year = iy,
        quant = "effort",
        fishery = names(singlestock_MixME_om$flts)[x],
        value = 1)
 })
+## make an FCB matricx
 ctrlArgs$FCB <- makeFCB(biols = singlestock_MixME_om$stks, flts = singlestock_MixME_om$flts)
 
 ## Generate effort-based FLasher::fwd forecast control
 flasher_ctrl <- do.call(FLasher::fwdControl, ctrlArgs)
 
+## carry out the projection
 omfwd <- FLasher::fwd(object    = singlestock_MixME_om$stks, 
                       fishery   = singlestock_MixME_om$flts, 
                       control   = flasher_ctrl)
 
+## assign the 
 singlestock_MixME_om$stks$had@n[,ac(iy)] <- omfwd$biols$had@n[,ac(iy)]
 ```
 
-# Generate an observation error model
+# Generate an Observation Error Model
 
-This bit is actually pretty simple
+The Observation Error Model defines how future stock and catch observations are generated. As we discuss [here](https://github.com/CefasRepRes/MixME/wiki/MixME-simulation-loop), these observations are critical inputs to the estimation of stock status and management advice generation. Building an Observation Error Model can get quite complex once we start considering observation error and include catch and survey indices. We will cover some of this complexity in a future tutorial, but I don't want to get too far into the weeds here.
+
+For the moment we are constructing a very simple simulation using a constant catch rule and all we need for the moment is some structure that corresponds to the observed stock[^2].
+
+```{r}
+## convert FLBiol to FLStocks
+stk_oem <- FLStocks(lapply(singlestock_MixME_om$stks, function(x) {
+  xx <- as(x, "FLStock")
+  stock.n(xx)[] <- NA
+  stock(xx)[]   <- NA
+  return(xx)
+  }))
+```
 
 # Assemble simulation inputs
 
+Great! We have a complete Operating Model (and part of an Observation Error Model). What remains is to define the Management Procedure and simulation arguments.
 
+MixME has a function that, given a conditioned Operating Model, will generate a complete set of generic inputs to MixME that can then be customised to suit any simulation requirements.
 
+I've specified two additional arguments. The 'management lag', the delay between specification and implementation of management targets, is zero, amd 'management type' is fixed catch.
+
+```{r}
+singlestock_MixME_input <- makeMixME(om = singlestock_MixME_om, 
+                                     catch_obs = stk_oem, 
+                                     management_lag = 0, 
+                                     management_type = "fixedC", 
+                                     parallel = FALSE)
+```
+
+We need to update some of the simulation and management settings, but it is also an opportunity to look at some of important inputs that the function has created. Let's start with the management procedure methods and arguments - these are supplied as a list within each module with the overall structure
+
+- **est** (`mseCtrl`)
+  - **args** (`list`)
+    - **estmethod** (`list`)
+      - *stock name* (`character` or a user-supplied function)
+    - other arguments required by **estmethod** (`list`)
+- **phcr** (`mseCtrl`)
+  - **args** (`list`)
+    - **hcrpars** (`list`)
+- **hcr** (`mseCtrl`)
+  - **args** (`list`)
+    - **hcrmethod** (`list`)
+      - *stock name* (`character` or a user-supplied function)
+    - other arguments required by **hcrmethod** (`list`)
+- **isys** (`mseCtrl`)
+  - **args** (`list`)
+    - **isysmethod** (`list`)
+      - *stock name* (`character` or a user-supplied function)
+    - other arguments required by **isysmethod** (`list`)
+
+The estimation methods for 
+
+```{r}
+## Stock estimation
+singlestock_MixME_input$ctrl_obj$est@args
+
+## Harvest control rule parameterisation
+singlestock_MixME_input$ctrl_obj$phcr
+
+## Harvest control rule (update catch target)
+singlestock_MixME_input$ctrl_obj$hcr@args
+singlestock_MixME_input$ctrl_obj$hcr@args$ctrg$had <- 1000
+
+## Advice implementation
+singlestock_MixME_input$ctrl_obj$isys@args
+```
 
 This dataset is now conditioned and ready to run, but we're going to first look at some of the inputs.
 
-[^1] Fleet-level variables (capacity and effort) are also projected as part of this group but we don't care about the values. Effort is overwritten and the current version of MixME largely ignores capacity. We just need to have these slots filled for some of the functions to work properly
+[^1]: Fleet-level variables (capacity and effort) are also projected as part of this group but we don't care about the values. Effort is overwritten and the current version of MixME largely ignores capacity. We just need to have these slots filled for some of the functions to work properly
+[^2]: Actually, a constant catch rule doesn't even use the generated stock observations... because it's constant catch. 
