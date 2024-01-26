@@ -82,7 +82,7 @@ The stock parameters that we need to project are natural mortality, proportion m
 
 MixME has a function that will carry out this parameter projection. You might expect that some parameters covary in time and should therefore be estimated over identical time-scales. And you would be right! The function implicitly defines three groups of parameters:
 * All stock parameters, landings and discards mean individual weights and landed fraction (*wts.nyears*)
-* Catchability and catch selection (*sel.nyears*) [<sup>1</sup>](https://github.com/CefasRepRes/MixME/wiki/Conditioning-a-simple-single%E2%80%90stock-Operating-Mode#Notes)
+* Catchability and catch selection (*sel.nyears*) [<sup>1</sup>](https://github.com/CefasRepRes/MixME/wiki/Conditioning-a-simple-single%E2%80%90stock-Operating-Model#notes)
 * Quota-share (*qs.nyears*)
 
 For simplicity, we take the average parameter value over the most recent 3 years for all parameters.
@@ -142,7 +142,7 @@ singlestock_MixME_om$stks$had@n[,ac(iy)] <- omfwd$biols$had@n[,ac(iy)]
 
 The Observation Error Model defines how future stock and catch observations are generated. As we discuss [here](https://github.com/CefasRepRes/MixME/wiki/MixME-simulation-loop), these observations are critical inputs to the estimation of stock status and management advice generation. Building an Observation Error Model can get quite complex once we start considering observation error and include catch and survey indices. We will cover some of this complexity in a future tutorial, but I don't want to get too far into the weeds here.
 
-For the moment we are constructing a very simple simulation using a constant catch rule and all we need for the moment is some structure that corresponds to the observed stock.[<sup>2</sup>](https://github.com/CefasRepRes/MixME/wiki/Conditioning-a-simple-single%E2%80%90stock-Operating-Mode#Notes)
+For the moment we are constructing a very simple simulation using a constant catch rule and all we need for the moment is some structure that corresponds to the observed stock.[<sup>2</sup>](https://github.com/CefasRepRes/MixME/wiki/Conditioning-a-simple-single%E2%80%90stock-Operating-Model#notes)
 
 ```{r}
 ## convert FLBiol to FLStocks
