@@ -60,7 +60,7 @@ There are a few steps left before we have an operating model that we can pass to
 
 In a multi-fleet system, we need some way of partitioning the overall target catch for each stock across the fleets that catch this stock. This proportional share of stock quota (quota-share) is not currently represented in any FLR objects, so we must generate an `FLQuant` containing the estimated quota-share for each catch and attach it as an attribute of the corresponding `FLCatch`.
 
-In our single-stock example, quota-share will be 1 in each year (because all available quota is taken by our single fleet). In more complex mixed fishery systems, quota-share can be a tricky parameter to estimate. One convenient (but also highly imprecise) method is to assume that the proportional share of landings for each stock across fleets corresponds to the quota-share. MixME has a function that allows you to calculate the quota-share in this way for each fleet catch.
+In our single-stock example, quota-share will be 1 in each year (because all available quota is taken by our single fleet). In more complex mixed fishery systems, quota-share can be a tricky parameter to estimate. One convenient (but also potentially imprecise) method is to assume that the proportional share of landings for each stock across fleets corresponds to the quota-share. This is useful because we already have all the information that we need for the calculation stored in the `FLFisheries` object. MixME has a function that allows you to calculate the quota-share in this way for each fleet catch.
 
 ```{r}
 ## Calculate quota-share
@@ -75,6 +75,69 @@ attr(singlestock_MixME_om$flts$fleet$had, "quotashare")
 
 # Project stock properties into future years
 
-MixME requires that Operating Model year dimensions run the full length of the simulation. So if we want to carry out a 20-year simulation, we need to extend the stock and fishery structures from 2019 (the current final data year) to 2039. In each of these projection years (2020 - 2039), we need to 
+MixME requires that Operating Model year dimensions run the full length of the simulation. So if we want to carry out a 20-year simulation, we need to extend the stock and fishery structures from 2019 (the current final data year) to 2039. In each of these projection years (2020 - 2039), we need to estimate the stock and fishery parameters that are not calculated dynamically during the simulation.
+
+Future parameter values are often estimated from historical values. The easiest way to do this is to take the average of the most recent historical data. 
+The stock parameters that we need to project are natural mortality, proportion mature, and stock mean individual weights. The fleet parameters that we need to project for each stock catch are the landings and discards mean individual weights, catch selection, proportion of catch retained (also known as the landed fraction), catchability and quota-share.
+
+MixME has a function that will carry out this parameter projection. You might expect that some parameters covary in time and should therefore be estimated over identical time-scales. And you would be right! The function implicitly defines three groups of parameters:
+* All stock parameters, landings and discards mean individual weights and landed fraction (wts.nyears)
+* Catchability and catch selection (sel.nyears[^1])
+* Quota-share (qs.nyears)
+
+For simplicity, we take the average parameter value over the most recent 3 years for all parameters.
+
+```{r}
+out <- stfMixME(singlestock_MixME_om,
+                method = "yearMeans", 
+                nyears = 20, 
+                wts.nyears = 3, 
+                sel.nyears = 3, 
+                qs.nyears = 3, 
+                verbose = TRUE)
+
+## Check projection
+plot(out$stks$had)
+plot(out$flts$fleet)
+
+## Overwrite outputs
+singlestock_MixME_om$stks <- out$stks
+singlestock_MixME_om$flts <- out$flts
+
+```
+
+# Calculate stock numbers in initial year
+
+
+
+```{r}
+ctrlArgs <- lapply(1:length(singlestock_MixME_om$flts), function(x) {
+  list(year = iy,
+       quant = "effort",
+       fishery = names(singlestock_MixME_om$flts)[x],
+       value = 1)
+})
+ctrlArgs$FCB <- makeFCB(biols = singlestock_MixME_om$stks, flts = singlestock_MixME_om$flts)
+
+## Generate effort-based FLasher::fwd forecast control
+flasher_ctrl <- do.call(FLasher::fwdControl, ctrlArgs)
+
+omfwd <- FLasher::fwd(object    = singlestock_MixME_om$stks, 
+                      fishery   = singlestock_MixME_om$flts, 
+                      control   = flasher_ctrl)
+
+singlestock_MixME_om$stks$had@n[,ac(iy)] <- omfwd$biols$had@n[,ac(iy)]
+```
+
+# Generate an observation error model
+
+This bit is actually pretty simple
+
+# Assemble simulation inputs
+
+
+
 
 This dataset is now conditioned and ready to run, but we're going to first look at some of the inputs.
+
+[^1] Fleet-level variables (capacity and effort) are also projected as part of this group but we don't care about the values. Effort is overwritten and the current version of MixME largely ignores capacity. We just need to have these slots filled for some of the functions to work properly
