@@ -236,7 +236,7 @@ singlestock_MixME_input$ctrl_obj$hcr@args$ctrg$had <- 1000
 
 ## Customising simulation inputs
 
-The last thing that we need to do is check that our simulation arguments are sensible. An definition of each argument is given [here](https://github.com/CefasRepRes/MixME/wiki/Introduction-to-MixME).
+The last thing that we need to do is check that our simulation arguments are sensible. An definition of each argument is given [here](https://github.com/CefasRepRes/MixME/wiki/Introduction-to-MixME#mixme-simulation-arguments-args).
 
 ```{r}
 ## Full set of simulation arguments
@@ -252,22 +252,31 @@ singlestock_MixME_input$args$frange$had <- c("minfbar" = 3, "maxfbar" = 5)
 
 ## Customising Observation Error Model inputs
 
-It's also worth having a look at the arguments being supplied to the observation error model. The 
-There's one final change that we need to make. 
+It's also worth having a look at the arguments being supplied to the observation error model. The definitions of these arguments is given [here](https://github.com/CefasRepRes/MixME/wiki/Introduction-to-MixME#observation-error-model-oem).
 
+```{r}
+singlestock_MixME_input$oem@args
+```
+
+It's clear that there is one argument that needs updating - if the management lag is 0, then the availability of observed catch should be instantaneous.
+
+```{r}
 ## Update observation arguments
 singlestock_MixME_input$oem@args$catch_timing$had <- 0
+```
 
 ## Run the simulation
 
 This dataset is now conditioned and ready to run.
 
+```{r}
 res <- runMixME(om  = singlestock_MixME_input$om, 
                 oem = singlestock_MixME_input$oem,
                 ctrl_obj = singlestock_MixME_input$ctrl_obj,
                 args     = singlestock_MixME_input$args)
+```
 
-
+We'll leave the 
 
 [^1]: Fleet-level variables (capacity and effort) are also projected as part of this group but we don't care about the values. Effort is overwritten and the current version of MixME largely ignores capacity. We just need to have these slots filled for some of the functions to work properly
 [^2]: Actually, a constant catch rule doesn't even use the generated stock observations... because it's constant catch. 
