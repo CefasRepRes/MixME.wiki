@@ -147,9 +147,10 @@ For the moment we are constructing a very simple simulation using a constant cat
 ```{r}
 ## convert FLBiol to FLStocks
 stk_oem <- FLStocks(lapply(singlestock_MixME_om$stks, function(x) {
-  xx <- as(x, "FLStock")
+  xx <- as.FLStock(x, singlestock_MixME_om$flts$fleet)
   stock.n(xx)[] <- NA
   stock(xx)[]   <- NA
+  harvest(xx)[] <- NA
   return(xx)
   }))
 ```
@@ -157,6 +158,8 @@ stk_oem <- FLStocks(lapply(singlestock_MixME_om$stks, function(x) {
 # Assemble simulation inputs
 
 Great! We have a complete Operating Model (and part of an Observation Error Model). What remains is to define the Management Procedure and simulation arguments.
+
+## Build the MixME input object
 
 MixME has a function that, given a conditioned Operating Model, will generate a complete set of generic inputs to MixME that can then be customised to suit any simulation requirements.
 
@@ -170,7 +173,7 @@ singlestock_MixME_input <- makeMixME(om = singlestock_MixME_om,
                                      parallel = FALSE)
 ```
 
-We need to update some of the simulation and management settings, but it is also an opportunity to look at some of important inputs that the function has created. Let's start with the management procedure methods and arguments - these are supplied as a list within each module with the overall structure
+We need to update some of the simulation and management settings, but it is also an opportunity to look at some of important inputs that the function has created. Let's start with the management procedure methods and arguments - these are supplied as a list within each module with the overall structure:
 
 - **est** (`mseCtrl`)
   - **args** (`list`)
@@ -190,8 +193,23 @@ We need to update some of the simulation and management settings, but it is also
     - **isysmethod** (`list`)
       - *stock name* (`character` or a user-supplied function)
     - other arguments required by **isysmethod** (`list`)
+- **fwd** (`mseCtrl`)
+  - **args** (`list`)
+    - **sr_residuals** ()
+    - **proc_res** ()
 
-The estimation methods for 
+You may be thinking that forward projection module is not a part of the management procedure. You're absolutely correct! This is simply a convenient way to pass parameter noise to the operating model.
+
+## Customising management inputs
+
+The snippet of code below shows the default arguments for the management module (`ctrl_obj`). 
+- Stock estimation has been set to perfect observation - this is fine for the basic simulation that we are constructing here. 
+- The harvest control rule parameterisation module is empty - again, this is fine for our basic simulation
+- The harvest control rule module specifies 1 tonne of catch for each stock - we will want to update this module.
+- Advice implementation system is empty - this is fine for our simulation
+- The forward projection module is empty
+
+A strength of MixME is that not every module is needed for each simulation. In this fixed catch management procedure, we don't need to parameterise a harvest control rule, catch targets don't typically need additional advice implementation (this becomes necessary when converting fishing mortality targets to catch targers, or if there is systematic deviation from the advised catch target).
 
 ```{r}
 ## Stock estimation
@@ -202,13 +220,54 @@ singlestock_MixME_input$ctrl_obj$phcr
 
 ## Harvest control rule (update catch target)
 singlestock_MixME_input$ctrl_obj$hcr@args
-singlestock_MixME_input$ctrl_obj$hcr@args$ctrg$had <- 1000
 
 ## Advice implementation
 singlestock_MixME_input$ctrl_obj$isys@args
+
+## Forward projection
+singlestock_MixME_input$ctrl_obj$fwd@args
 ```
 
-This dataset is now conditioned and ready to run, but we're going to first look at some of the inputs.
+The catch target is unrealistically low. Let's increase this to 1000 tonnes (assuming that individual mean weights are in kilograms).
+
+```{r}
+singlestock_MixME_input$ctrl_obj$hcr@args$ctrg$had <- 1000
+```
+
+## Customising simulation inputs
+
+The last thing that we need to do is check that our simulation arguments are sensible. An definition of each argument is given [here](https://github.com/CefasRepRes/MixME/wiki/Introduction-to-MixME).
+
+```{r}
+## Full set of simulation arguments
+singlestock_MixME_input$args
+```
+
+These inputs are mostly fine. We just want to update the fishing mortality range used to calculate mean fishing mortality $\bar{F}$ (this is needed for some of the summary metrics).
+
+```{r}
+## Update fbar ranges
+singlestock_MixME_input$args$frange$had <- c("minfbar" = 3, "maxfbar" = 5)
+```
+
+## Customising Observation Error Model inputs
+
+It's also worth having a look at the arguments being supplied to the observation error model. The 
+There's one final change that we need to make. 
+
+## Update observation arguments
+singlestock_MixME_input$oem@args$catch_timing$had <- 0
+
+## Run the simulation
+
+This dataset is now conditioned and ready to run.
+
+res <- runMixME(om  = singlestock_MixME_input$om, 
+                oem = singlestock_MixME_input$oem,
+                ctrl_obj = singlestock_MixME_input$ctrl_obj,
+                args     = singlestock_MixME_input$args)
+
+
 
 [^1]: Fleet-level variables (capacity and effort) are also projected as part of this group but we don't care about the values. Effort is overwritten and the current version of MixME largely ignores capacity. We just need to have these slots filled for some of the functions to work properly
 [^2]: Actually, a constant catch rule doesn't even use the generated stock observations... because it's constant catch. 
