@@ -82,7 +82,7 @@ The stock parameters that we need to project are natural mortality, proportion m
 
 MixME has a function that will carry out this parameter projection. You might expect that some parameters covary in time and should therefore be estimated over identical time-scales. And you would be right! The function implicitly defines three groups of parameters:
 * All stock parameters, landings and discards mean individual weights and landed fraction (*wts.nyears*)
-* Catchability and catch selection (*sel.nyears*[^1])
+* Catchability and catch selection (*sel.nyears*) [^1]
 * Quota-share (*qs.nyears*)
 
 For simplicity, we take the average parameter value over the most recent 3 years for all parameters.
@@ -142,7 +142,7 @@ singlestock_MixME_om$stks$had@n[,ac(iy)] <- omfwd$biols$had@n[,ac(iy)]
 
 The Observation Error Model defines how future stock and catch observations are generated. As we discuss [here](https://github.com/CefasRepRes/MixME/wiki/MixME-simulation-loop), these observations are critical inputs to the estimation of stock status and management advice generation. Building an Observation Error Model can get quite complex once we start considering observation error and include catch and survey indices. We will cover some of this complexity in a future tutorial, but I don't want to get too far into the weeds here.
 
-For the moment we are constructing a very simple simulation using a constant catch rule and all we need for the moment is some structure that corresponds to the observed stock[^2].
+For the moment we are constructing a very simple simulation using a constant catch rule and all we need for the moment is some structure that corresponds to the observed stock. [^2]
 
 ```{r}
 ## convert FLBiol to FLStocks
@@ -276,7 +276,14 @@ res <- runMixME(om  = singlestock_MixME_input$om,
                 args     = singlestock_MixME_input$args)
 ```
 
-We'll leave the 
+We'll leave a detailed analysis the simulation outputs for a future tutorial. For now, let's just quickly check what the simulated dynamics look like.
+
+```{r}
+plot_timeseries_MixME(res, quantity = "ssb")
+plot_timeseries_MixME(res, quantity = "catch")
+plot_timeseries_MixME(res, quantity = "uptake")
+plot_timeseries_MixME(res, quantity = "fbar")
+```
 
 [^1]: Fleet-level variables (capacity and effort) are also projected as part of this group but we don't care about the values. Effort is overwritten and the current version of MixME largely ignores capacity. We just need to have these slots filled for some of the functions to work properly
 [^2]: Actually, a constant catch rule doesn't even use the generated stock observations... because it's constant catch. 
