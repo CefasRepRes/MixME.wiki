@@ -286,6 +286,6 @@ plot_timeseries_MixME(res, quantity = "fbar")
 ```
 
 # Notes
-[1]: Fleet-level variables (capacity and effort) are also projected as part of this group but we don't care about the values. Effort is overwritten and the current version of MixME largely ignores capacity. We just need to have these slots filled for some of the functions to work properly
+[<sup>1</sup>](https://github.com/CefasRepRes/MixME/wiki/Conditioning-a-simple-single%E2%80%90stock-Operating-Model#project-stock-properties-into-future-years): Fleet-level variables (capacity and effort) are also projected as part of this group but we don't care about the values. Effort is overwritten and the current version of MixME largely ignores capacity. We just need to have these slots filled for some of the functions to work properly
 
-[2]: Actually, a constant catch rule doesn't even use the generated stock observations... because it's constant catch. 
+[<sup>2</sup>](https://github.com/CefasRepRes/MixME/wiki/Conditioning-a-simple-single%E2%80%90stock-Operating-Model#generate-an-observation-error-model): Actually, a fixed catch rule doesn't even use the generated stock observations. The same catch advice is given in each simulation year irrespective of stock status. 
