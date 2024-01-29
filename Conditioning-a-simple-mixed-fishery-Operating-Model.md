@@ -1,1 +1,5 @@
-This is the third tutorial in a series. In the [first](https://github.com/CefasRepRes/MixME/wiki/Conditioning-a-simple-Operating-Model) tutorial, we looked at how to condition a simple single-stock MixME operating model from an FLStock object. In the [second](https://github.com/CefasRepRes/MixME/wiki/Exploring-simulation-outputs) tutorial, we ran this operating model with a constant catch management procedure. In this tutorial, we condition a simple mixed fishery operating model
+This is the third tutorial in a series. In the [first](https://github.com/CefasRepRes/MixME/wiki/Conditioning-a-simple-Operating-Model) tutorial, we looked at how to condition a simple single-stock MixME operating model and ran a simulation using a fixed catch management procedure. In this tutorial, we condition a simple mixed fishery operating model comprising two stocks that are each exploited by the same two fleets. As we will see, the steps we take are the same as for the single-stock operating model - the only difference is that they are applied to two stock and fleet structures.
+
+As before, let's begin by loading the necessary libraries and sample dataset
+
+In the [second](https://github.com/CefasRepRes/MixME/wiki/Exploring-simulation-outputs) tutorial, we ran this operating model with a constant catch management procedure. 
