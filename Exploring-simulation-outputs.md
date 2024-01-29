@@ -78,9 +78,9 @@ plot_timeseries_MixME(res, quantity = "catch")
 
 We can distinguish between 
 
-It is often useful to calculate a 'risk' metric for each stock - a measure of risk that stock safety or long-term viability is compromised by implementing a given management procedure. MixME defines risk as the proportion of iterations (read replicates) in each year where stock spawning biomass falls below the biological limit reference point ($B_lim$). We haven't yet defined $B_lim$ for our two stocks but we can do this now.
+It is often useful to calculate a 'risk' metric for each stock - a measure of risk that stock safety or long-term viability is compromised by implementing a given management procedure. MixME defines risk as the proportion of iterations (read replicates) in each year where stock spawning biomass falls below the biological limit reference point ($B_{lim}$). We haven't yet defined $B_{lim}$ for our two stocks but we can do this now.
 
-The figure for risk is not exceptionally informative because we only have one replicate, so the only two possible values are '0' or '1'. However, we can see that $B_lim$ is not breached at any point in the simulation.
+The figure for risk is not exceptionally informative because we only have one replicate, so the only two possible values are '0' or '1'. However, we can see that $B_{lim}$ is not breached at any point in the simulation.
 
 ```{r}
 ## Add reference points
@@ -96,7 +96,7 @@ plot_timeseries_MixME(res, quantity = "risk")
 
 ## Mixed fisheries interactions
 
-A quick look a the 
+A quick look at the effect of mixed fisheries technical interactions on the overall uptake of catch advice is possibly by plotting a time-series of the % overall quota uptake for each stock.
 
 ```{r}
 plot_timeseries_MixME(res, quantity = "uptake")
