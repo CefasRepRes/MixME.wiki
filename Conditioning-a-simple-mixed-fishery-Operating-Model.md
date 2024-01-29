@@ -167,8 +167,6 @@ input$ctrl_obj$hcr@args$ctrg$had <- 1000
 
 ## Update simulation arguments
 input$args$iy
-# input$args$adviceInit$cod[] <- 1000 # not needed if management lag = 0
-# input$args$adviceInit$had[] <- 1000
 
 ## Update fbar ranges
 input$args$frange$cod <- c("minfbar" = 2, "maxfbar" = 4)
@@ -184,8 +182,8 @@ res <- runMixME(om  = input$om,
                 args     = input$args)
 ```
 
+That's where we will stop in this tutorial. In the next tutorial, we will look at the outputs of this simulation; we will check whether effort optimisation was carried out to sufficient precision, we will check the uptake of quota by the two fleets, and we will generate summaries and figures for the system properties of interest.
+
 # Notes
 
 [<sup>1</sup>](https://github.com/CefasRepRes/MixME/wiki/Conditioning-a-simple-mixed-fishery-Operating-Model): Although a quick overview of the main methods to partition stock data and link fleet exploitation might make a useful tutorial series!
-
-In the [second](https://github.com/CefasRepRes/MixME/wiki/Exploring-simulation-outputs) tutorial, we ran this operating model with a constant catch management procedure. 
