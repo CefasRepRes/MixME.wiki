@@ -63,13 +63,51 @@ max(res$tracking$overquota, na.rm = TRUE)
 
 ## Stock dynamics
 
-It is easy to 
+Stock and fleet dynamics can be rapidly evaluated by plotting time-series summaries with `plot_timeseries_MixME`, specifying the specific property of interest. The figures are mostly stock-focused, allowing for the plotting of stock spawning biomass, overall fishing mortality and total catch.
 
-It is often useful to calculate a 'risk' metric for each stock - a measure of the probability that stock safety or long-term viability is compromised 
+```{r}
+plot_timeseries_MixME(res, quantity = "ssb")
+plot_timeseries_MixME(res, quantity = "fbar")
+plot_timeseries_MixME(res, quantity = "catch")
+```
+
+
+
+```{r}
+```
+
+We can distinguish between 
+
+It is often useful to calculate a 'risk' metric for each stock - a measure of risk that stock safety or long-term viability is compromised by implementing a given management procedure. MixME defines risk as the proportion of iterations (read replicates) in each year where stock spawning biomass falls below the biological limit reference point ($B_lim$). We haven't yet defined $B_lim$ for our two stocks but we can do this now.
+
+The figure for risk is not exceptionally informative because we only have one replicate, so the only two possible values are '0' or '1'. However, we can see that $B_lim$ is not breached at any point in the simulation.
+
+```{r}
+## Add reference points
+hcrpars <- list(cod = c(Blim = 107000), 
+                had = c(Blim = 9227))
+res$ctrl_obj$phcr <- mseCtrl(args   = list(hcrpars = hcrpars))
+
+## Plot risk time-series
+plot_timeseries_MixME(res, quantity = "risk")
+```
 
 ## Fleet dynamics
 
 ## Mixed fisheries interactions
+
+A quick look a the 
+
+```{r}
+plot_timeseries_MixME(res, quantity = "uptake")
+```
+
+One of the fundamental objectives of mixed fisheries simulations is to characterise the 'choke' stock for each fleet - this is the first quota that is fully consumed by the fleet. 
+
+```{r}
+## Check choke stock
+res$tracking$choke
+```
 
 ## System perception 
 
