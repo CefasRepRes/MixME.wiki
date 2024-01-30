@@ -77,7 +77,7 @@ plot(FLQuants(OTB_A = attr(mixedfishery_MixME_om$flts$OTB_A$had, "quotashare"),
               OTB_B = attr(mixedfishery_MixME_om$flts$OTB_B$had, "quotashare")))
 ```
 
-# Project stock properties into future years
+## Project stock properties into future years
 
 ```{r}
 out <- stfMixME(mixedfishery_MixME_om,
@@ -99,7 +99,7 @@ mixedfishery_MixME_om$stks <- out$stks
 mixedfishery_MixME_om$flts <- out$flts
 ```
 
-# Calculate stock numbers in initial year
+## Calculate stock numbers in initial year
 
 ```{r}
 ## initial projection year
