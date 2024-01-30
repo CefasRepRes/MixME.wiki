@@ -122,4 +122,4 @@ Constraining cod and haddock catches to 1000 tonnes each allowed both stocks to 
 
 # Notes
 
-[<sup>1</sup>]: This is not surprising. The manage procedure is returning a fixed catch target for each stock. There is no stock-estimation or short-term forecast to go awry. 
+[<sup>1</sup>](https://github.com/CefasRepRes/MixME/wiki/Exploring-simulation-outputs#check-simulation-quality): This is not surprising. The manage procedure is returning a fixed catch target for each stock. There is no stock-estimation or short-term forecast to go awry. 
