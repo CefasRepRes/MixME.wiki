@@ -80,10 +80,43 @@ stk_oem <- FLStocks(lapply(mixedfishery_MixME_om$stks, function(x) {
 
 # Assemble simulation inputs
 
-The `makeMixME` helper function already allows for a template fixed fishing mortality management procedure. 
+The `makeMixME` helper function already allows for a template fixed fishing mortality management procedure. However, there are several arguments that need to be updated. Since the lag in management implementation is 0, ...
 
+```{r}
 input <- makeMixME(om = mixedfishery_MixME_om, 
                    catch_obs = stk_oem, 
                    management_lag = 0, 
                    management_type = "fixedF", 
                    parallel = FALSE)
+
+## observation error model
+input$oem@args$catch_timing$cod <- 0
+input$oem@args$catch_timing$had <- 0
+
+## check estimation module
+input$ctrl_obj$est@args$estmethod$cod
+input$ctrl_obj$est@args$estmethod$had
+
+## update HCR
+input$ctrl_obj$hcr@args$hcrmethod$cod
+input$ctrl_obj$hcr@args$hcrmethod$had
+
+input$ctrl_obj$hcr@args$ftrg$cod <- 0.28  # use MSY f-target
+input$ctrl_obj$hcr@args$ftrg$had <- 0.353 # use MSY f-target
+
+## Check initial projection year
+input$args$iy
+
+## Update fbar ranges
+input$args$frange$cod <- c("minfbar" = 2, "maxfbar" = 4)
+input$args$frange$had <- c("minfbar" = 3, "maxfbar" = 5)
+```
+
+# Run MixME simulation
+
+```{r}
+res <- runMixME(om  = input$om, 
+                oem = input$oem,
+                ctrl_obj = input$ctrl_obj,
+                args     = input$args)
+```
