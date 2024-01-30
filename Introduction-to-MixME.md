@@ -112,7 +112,28 @@ The management procedure (*ctrl_obj*) and simulation (*args*) arguments are repe
 
 The tracking object is generated at the beginning of each MixME simulation and stores several useful diagnostics and summaries to quickly evaluate the quality of simulation performance and interpret the dynamics of the system. The tracking object is a list:
 
-  - *'stock name'*: ...
+  - *'stock name'*: a `list` with named elements
+    - *advice*: 3-dimensional `array` (*advice*,*year*,*iter*) containing the management advice (catch target) for the stock in each year and iteration
+    - *sel_om*: `FLQuant` containing the Operating Model selection-at-age. This is weighted by the proportional contribution of each fleet, and can therefore vary over time as fleet activity patterns change.
+    - *sel_est*: `FLQuant` containing the estimated selection-at-age. This is catch selection from an estimation model that feeds into the management procedure.
+    - *stk*: `FLQuant` tracking: 
+       - *F.om*: Operating model mean fishing mortality.
+       - *B.om*: Operating model total biomass
+       - *SB.om*: Operating model spawning biomass 
+       - *C.om*: Operating model total catch (by weight)
+       - *L.om*: Operating model landings (by weight)
+       - *D.om*: Operating model discards (by weight)
+       - *C.obs*: Observed total catch (by weight)
+       - *L.obs*: Observed landings (by weight)
+       - *D.obs*: Observed discards (by weight)
+       - *conv.est*: stock estimation model convergence. Note that this is **NOT** effort optimisation convergence.
+       - *F.est*: estimated mean fishing mortality 
+       - *B.est*: estimated total biomass
+       - *SB.est*: estimated spawning biomass
+       - *C.est*: estimated total catch (by weight)
+       - *L.est*: estimated landings (by weight) 
+       - *D.est*: estimated discards (by weight)
+       - *hcr.adv*: harvest control rule output (mean fishing mortality or catch)
   - *quota*: a 4-dimensional `array` (*stk*,*flt*,*year*,*iter*) containing the stock quota allocated to each fleet in each year and iteration.
   - *iterfail*: `matrix` (*year*,*iter*) tracking cases of management advice generation failure.
   - *optim*: a 3-dimensional `array` (*metrics*,*year*,*iter*) containing the objective value and convergence state for the effort optimisation routine in each year and iteration.
