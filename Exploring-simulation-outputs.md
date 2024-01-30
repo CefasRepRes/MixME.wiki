@@ -36,7 +36,7 @@ Collectively, the outputs from a MixME simulation contains all the necessary inf
 
 The first thing we should check is the quality of the simulation. Were there any years when the management procedure failed to generate advice? Were there any years where the forward projection module failed to optimise fleet effort? Are there any over-quota catches that, in a simulation without implementation error, could suggest that effort optimisation was poor?
 
-This is where the tracking object proves to be very useful. We can see that there were no management procedure failures.[<sup>1</sup>](https://github.com/CefasRepRes/MixME/wiki/Exploring-simulation-outputs#Notes). **iterfail** is a matrix of years by iterations (or replicates) where advice successes and failures are recorded as '0' and '1', respectively. When an advice failure occurs, a '1' is recorded in each subsequent year of that iteration, regardless of whether or not advice failure persists.
+This is where the tracking object proves to be very useful. We can see that there were no management procedure failures.[<sup>1</sup>](https://github.com/CefasRepRes/MixME/wiki/Exploring-simulation-outputs#Notes) **iterfail** is a matrix of years by iterations (or replicates) where advice successes and failures are recorded as '0' and '1', respectively. When an advice failure occurs, a '1' is recorded in each subsequent year of that iteration, regardless of whether or not advice failure persists.
 
 ```{r}
 ## Check for advice failure
