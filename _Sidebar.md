@@ -2,7 +2,7 @@
 1. [Conditioning a simple single-stock Operating Model](https://github.com/CefasRepRes/MixME/wiki/Conditioning-a-simple-single%E2%80%90stock-Operating-Model)
 2. [Conditioning a simple mixed fishery Operating Model](https://github.com/CefasRepRes/MixME/wiki/Conditioning-a-simple-mixed-fishery-Operating-Model)
 3. [Exploring simulation outputs](https://github.com/CefasRepRes/MixME/wiki/Exploring-simulation-outputs)
-4. [Management - Constant fishing mortality]
+4. [Management - Constant fishing mortality](https://github.com/CefasRepRes/MixME/wiki/Fixed-fishing-mortality-management-strategy)
 5. [Management - Empirical harvest control rule]
 6. [Management - Model-based harvest control rule]
 
