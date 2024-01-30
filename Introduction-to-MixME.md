@@ -47,26 +47,26 @@ The operating model object (*om*) structure is as follows. For simplicity, only 
 The observation error model object (*oem*) has the following structure:
 
 - *oem*: an object of class `FLoem` with slots *observations*, *deviances*, and args
-  - *observations*: a list containing two elements
+  - *observations*: a `list` containing two elements
     - *stk*: an object of class `FLStocks` with named elements corresponding to observed stocks
       - *'stock name'*: an object of class `FLStock` containing the observed data and parameters for a single stock
-    - *idx*: a list with named elements
+    - *idx*: a `list` with named elements
       - *'stock name'*: an object of class `FLIndices` with named elements corresponding to survey indices
-  - *deviances*: a list containing two elements
-    - *stk*: a list with named elements corresponding to observed stocks
-      - *'stock name'*: a 7-d array containing the age-specific stock deviances for each fleet
-    - *idx*: a list with named elements corresponding to observed stocks
+  - *deviances*: a `list` containing two elements
+    - *stk*: a `list` with named elements corresponding to observed stocks
+      - *'stock name'*: a 7-d `array` containing the age-specific stock deviances for each fleet
+    - *idx*: a `list` with named elements corresponding to observed stocks
       - *'stock name'*: an object of class `FLQuants` with named elements corresponding to survey indices
         - *'survey name'*: an object of class `FLQuant` containing the age-specific stock deviances
-  - *args*: a list containing arguments for the observation of commercial catches and scientific survey
-    - *use_stk_oem*: a logical vector with named elements. Should the structure and parameters of observed stocks be taken from inputted oem observation arguments?
-    - *use_catch_residuals*: a logical vector with named elements corresponding to observed stocks. Should observation error be applied to commercial catch?
-    - *use_idx_residuals*: a logical vector with named elements corresponding to observed stocks. Should observation error be applied survey indices?
-    - *use_om_weights*: logical. Should annually updated stock weights be sourced from the operating model?
-    - *catch_timing*: a list of named elements corresponding to observed stocks
-      - *'stock name'*: integer. Index of final data year relative to assessment year.
-    - *idx_timing*: a list of named elements corresponding to observed stocks
-      - *'stock name'*: integer vector.  Index of final data year for each survey index relative to assessment year.
+  - *args*: a `list` containing arguments for the observation of commercial catches and scientific survey
+    - *use_stk_oem*: a `logical` vector with named elements. Should the structure and parameters of observed stocks be taken from inputted oem observation arguments?
+    - *use_catch_residuals*: a `logical` vector with named elements corresponding to observed stocks. Should observation error be applied to commercial catch?
+    - *use_idx_residuals*: a `logical` vector with named elements corresponding to observed stocks. Should observation error be applied survey indices?
+    - *use_om_weights*: `logical`. Should annually updated stock weights be sourced from the operating model?
+    - *catch_timing*: a `list` of named elements corresponding to observed stocks
+      - *'stock name'*: `integer`. Index of final data year relative to assessment year.
+    - *idx_timing*: a `list` of named elements corresponding to observed stocks
+      - *'stock name'*: `integer` vector.  Index of final data year for each survey index relative to assessment year.
 
 ## Management procedure arguments (*ctrl_obj*)
 
@@ -83,23 +83,23 @@ The methods and arguments for the management procedure (*ctrl_obj*) take the fol
 
 These take the form of a list with the following named elements:
 
-  - *fy*: integer. The final simulation year
-  - *y0*: integer. The first data year for any stock
-  - *iy*: integer. The initial simulation year
-  - *management_lag*: integer. The lag between the development and implementation of management advice
-  - *frq*: integer. The duration of management advice
-  - *parallel*: logical. Should parallel processing be used?
-  - *nworkers*: integer. The number of clusters used in parallel processing
-  - *frange*: list with named elements corresponding to stocks. Each element is an integer vector containing the age ranges used to calculate mean fishing mortality
-  - *adviceType*: character. Is management advice based on catch or landings?
-  - *adviceInit*: list with named elements corresponding to stocks. Each element is a numeric vector containing the management advice for each iteration
-  - *maxRetry*: integer. The number of times the effort optimisation module should retry identification of choke-stocks
-  - *seed*: integer. The seed for random number generation
-  - *verbose*: logical. Should simulation progress be printed?
+  - *fy*: `integer`. The final simulation year
+  - *y0*: `integer`. The first data year for any stock
+  - *iy*: `integer`. The initial simulation year
+  - *management_lag*: `integer`. The lag between the development and implementation of management advice
+  - *frq*: `integer`. The duration of management advice
+  - *parallel*: `logical`. Should parallel processing be used?
+  - *nworkers*: `integer`. The number of clusters used in parallel processing
+  - *frange*: `list` with named elements corresponding to stocks. Each element is an integer vector containing the age ranges used to calculate mean fishing mortality
+  - *adviceType*: `character`. Is management advice based on catch or landings?
+  - *adviceInit*: `list` with named elements corresponding to stocks. Each element is a numeric vector containing the management advice for each iteration
+  - *maxRetry*: `integer`. The number of times the effort optimisation module should retry identification of choke-stocks
+  - *seed*: `integer`. The seed for random number generation
+  - *verbose*: `logical`. Should simulation progress be printed?
 
 # MixME output structure
 
-The output of a MixME simulation is a list of:
+The output of a MixME simulation is a `list` of:
 
   - **om**: the updated OM object
   - **tracking**: a tracking object
@@ -112,4 +112,11 @@ The management procedure (*ctrl_obj*) and simulation (*args*) arguments are repe
 
 The tracking object is generated at the beginning of each MixME simulation and stores several useful diagnostics and summaries to quickly evaluate the quality of simulation performance and interpret the dynamics of the system. The tracking object is a list:
 
-  - **...**: ...
+  - *'stock name'*: ...
+  - *quota*: a 4-dimensional `array` (*stk*,*flt*,*year*,*iter*) containing the stock quota allocated to each fleet in each year and iteration.
+  - *iterfail*: `matrix` (*year*,*iter*) tracking cases of management advice generation failure.
+  - *optim*: a 3-dimensional `array` (*metrics*,*year*,*iter*) containing the objective value and convergence state for the effort optimisation routine in each year and iteration.
+  - *message*: a 3-dimensional `array` (*metrics*,*year*,*iter*) containing the convergence message and an (optional) re-scale effort multiplier.
+  - *uptake*: a 4-dimensional `array` (*stk*,*flt*,*year*,*iter*) containing the quota uptake by each fleet. The calculation is $quota - catch$, so quota underutilisation has a $+ve$ value whereas overshoot is $-ve$.
+  - *overquota*: a 4-dimensional `array` (*stk*,*flt*,*year*,*iter*) containing the quota over-shoot by each fleet.
+  - *choke*: a 3-dimensional `array` (*flt*,*year*,*iter*) containing a `numeric` code indicating the choke stock for each fleet in each year and iteration. The code refers to the position of the stock in ..., so if the second stock is the choke then the code is '2'.
