@@ -28,7 +28,9 @@ res <- runMixME(om  = mixedfishery_MixME_input$om,
 ```
 # Understanding MixME outputs
 
-The output from a MixME simulation contains all the necessary information to reconstruct the perceived state 
+An overview of the structure of MixME simulation outputs is given [here](https://github.com/CefasRepRes/MixME/wiki/Introduction-to-MixME#mixme-output-structure). To quickly recap, **om** contains the stock and fishery structure that is now updated with the landings, discards and stock numbers and fleet effort in each simulation year. **ctrl_obj** and **args** are the 
+
+Collectively, the outputs from a MixME simulation contains all the necessary information to reconstruct much of the perceived state that drives management advice generation. This means that diagnosing strange simulation dynamics is possible without re-running and disassembling potentially time-consuming and computationally-costly simulations.
 
 ## Check simulation quality
 
@@ -41,11 +43,14 @@ This is where the tracking object proves to be very useful. We can see that ther
 apply(res$tracking$iterfail, 1, mean)
 ```
 
-Additionally, there were no effort optimisation failures. **optim** records the optimised objective function value and the convergence status in each years and iteration. Convergence is '0' in all years, denoting successful convergence.
+Additionally, there were no effort optimisation failures. **optim** records the optimised objective function value and the convergence status in each years and iteration. Convergence is '0' in all years, denoting successful convergence. If we encountered convergence problems, we might want to check **message** for the convergence message returned by the optimisation algorithm. **message** also contains the 'rescale' metric - which is consistently `NA` here. This is an optional procedure (disabled by default) where effort is re-scaled down if quota over-shoot exceeds some value to bring the overall over-shoot to zero.
 
 ```{r}
 ## Check for effort optimisation failure
 res$tracking$optim
+
+## Check effort optimisation message
+res$tracking$message
 ```
 
 Consistent with this, over-quota catches are smaller than 1 kg. **overquota** records the over-quota catch for each stock by each fleet in every year and iteration. On balance, the simulation has performed well!
