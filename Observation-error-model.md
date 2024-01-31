@@ -55,11 +55,11 @@ There are two possible inputs: either an unnamed `logical` element or a vector w
 
 ### catch_timing
 
-This is a `numeric` argument.
+This is a named `list` with an element for each observed stock. Each element is `numeric` and describes the observation lag for catches. This is given as the index of the final data year relative to assessment year (e.g. assessment year is 0, assessment year - 1 = -1, assessment year - 2 = -2, ...).
 
 ### idx_timing
 
-This is a `numeric` argument.
+This is a named `list` with an element for each observed stock. Each element is a `numeric` vector with elements for each survey index. The order of survey indices in this vector follows the order of surveys given in the survey observations slot for each stock. Like **catch_timing**, this is an index of the final data year relative to the assessment year (e.g. assessment year is 0, assessment year - 1 = -1, assessment year - 2 = -2, ...).
 
 # Methods
 
