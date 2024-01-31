@@ -67,14 +67,43 @@ The OEM is applied iteratively over each stock. This imposes the constraint that
 
 Depending on the input arguments, stock observations are generated and coerced into either a user-supplied OEM observation structure or an observation structure that is derived from the operating model.
 
-## User-supplied `FLStock`
+## Catch observations
+
+### User-supplied `FLStock`
 
 The processing steps are:
 1. extract stock landings and discards numbers for each fleet from the OM
 2. (optional) update discard and catch individual mean weights at age from the OM
-3. (optional) apply fleet-specific catch observation error and calculate total landings and discards numbers.
+3. (optional) apply fleet-specific catch observation error and calculate total landings and discards numbers
+4. trim the `FLStock` to the period for which we have catch or survey data (defined by **catch_timing** and **idx_timing**)
 
 > [!NOTE]
-> Catch observation uncertainty is assumed to result from uncertainty around discards estimates. This means that the landings fraction and discards numbers will vary across replicates, but landings numbers will not. This is quite a strong assumption that might be revised in future versions of MixME.
+> Catch observation uncertainty impacts both landings and discards numbers, but the fraction of catch that is landed is assumed to unbiased (unaffected by observation error). This is a fairly strong assumption.
+
+### User-supplied `FLBiol` and `FLFisheries`
+
+> [!CAUTION]
+> This is not currently implemented in MixME.
+
+### Operating Model `FLBiol` and `FLFisheries`
+
+The processing steps are:
+1. extract stock and fleets data from the OM
+2. trim the `FLBiol` and `FLFisheries` to the period for which we have catch or survey data (defined by **catch_timing** and **idx_timing**)
+
+> [!IMPORTANT]
+> Catch observation error is not currently applied.
+
+## Survey index observations
+
+The process steps are:
+1. calculate index observations based on updated values in the OM
+2. (optional) apply survey-specific index observation error
+3. trim the `FLIndices` to the period for which we have survey data (defined by **idx_timing**)
 
 # Outputs
+
+The output from the observation error model is a named `list` with the elements:
+- stk: a named `list` with an element for each stock. `FLStock` or `FLBiol` object
+- flt: (optional) a named `list` with an element for each stock. Each element is an `FLFisheries` object. Alternatively `NULL`
+- idx: (optional) a named `list` with an element for each stock. Each element is an `FLIndices` object. Alternatively `NULL`
