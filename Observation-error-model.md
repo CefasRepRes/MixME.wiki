@@ -2,28 +2,59 @@ The Observation Error Model (OEM) defines the methods for the observation of the
 
 # Inputs
 
-We've already introduced the general structure of the OEM input object [here](https://github.com/CefasRepRes/MixME/wiki/Introduction-to-MixME), but we now want to break down what each of these inputs and arguments mean. The input OEM object is an FLR object that defined by the `mse` package, but has a neat layout that satisfies the requirements for MixME - so we use it here!
+We've already introduced the general structure of the OEM input object [here](https://github.com/CefasRepRes/MixME/wiki/Introduction-to-MixME), but we now want to break down what each of these inputs and arguments mean. The input OEM object is an FLR object `FLoem` that defined by the `mse` package, but has a neat layout that satisfies the requirements for MixME - so we use it here!
 
-## Observation structure
+MixME makes use of three key slots in the `FLoem` object:
+- **observations**
+- **deviances**
+- **args**
 
-The *observations* slot of the OEM contains elements for stocks (*stk*) and indices (*idx*).
+It's worth taking some time to take a closer look at each of these slots. We need to explore both the required structure for the inputs to each slot and the effect that each argument has on the behaviour of the OEM.
+
+## Observation structure (*observations*)
+
+The **observations** slot of the OEM contains elements for stocks (**stk**) and indices (**idx**).
 
 Scientific survey indices may be age-structured or a lump of biomass.
 
-## Observation error
+## Observation error (*deviances*)
+
+The **deviances** slot of the OEM contains the pre-sampled observation error for stock catch and survey observations. This pre-sampling of error is convenient because it means that stochastic simulations are repeatable for the same set of inputs.
 
 In a typical Management Strategy Evaluation, catch and survey observations will be with observation error. However, you might want to carry out more exploratory simulations that do not have this layer of complexity.
 
-In MixME, observation error is pre-sampled
+## Arguments (*args*)
+
+### **use_stk_oem**
+
+This is a `logical` argument. If `TRUE`, then a user-supplied OEM observation object is populated with observed historical landings and discards (and hence overall catches). If `FALSE`, then the observation structure is directly derived from the Operating Model (OM).
+
+There are two possible inputs to **use_stk_oem**. The input is either an unnamed `logical` element or a vector where there is a named `logical` element for each observed stock. The value of specifying the input for each stock individually is that some stocks can take a user-suppled OEM observation object whilst others are derived from the OM. If an unnamed `logical` element is supplied, MixME applies this selection to each stock.
+
+The value of supplying an OEM observation structure is that biological parameters (individual stock, landings and discards mean weights-at-age, proportion mature-at-age, and instantaneous natural mortality-at-age), which are not dynamically observed within the simulation, can differ from the true parameter values.
+
+> [!NOTE]
+> Supplying an OEM observation structure is currently the only way of specifying an `FLStock` observation structure. If the observation structure is derived from the OM, then an `FLBiol` and `FLFisheries` is created.
+
+### use_catch_residuals
+
+This is a `logical` argument. 
+
+### use_idx_residuals
+### use_om_weights
+
+This is a `logical` argument.
+
+### catch_timing
+
+This is a `numeric` argument.
+
+### idx_timing
+
+This is a `numeric` argument.
 
 # Methods
 
 The OEM is applied iteratively over each stock. This imposes the constraint that observations of one stock cannot depend on the observations of another stock. This assumption is probably fine for the vast, vast majority of mixed fisheries MSE.
-
-At this point, we need to consider the argument *use_stk_oem*. If `TRUE`, then a user-supplied OEM observation object is populated with observed historical landings and discards (and hence overall catches). If `FALSE`, then the observation structure is directly derived from the Operating Model (OM).
-
-The value of supplying an OEM observation structure is that biological parameters (individual stock, landings and discards mean weights-at-age, proportion mature-at-age, and instantaneous natural mortality-at-age), which are not dynamically observed within the simulation, can differ from the true parameter values.
-
-Important note: supplying an OEM observation structure is currently the only way of specifying an `FLStock` observation structure.
 
 # Outputs
