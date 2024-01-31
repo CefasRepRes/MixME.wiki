@@ -38,12 +38,20 @@ The value of supplying an OEM observation structure is that biological parameter
 
 ### use_catch_residuals
 
-This is a `logical` argument. 
+This is a `logical` argument. If `TRUE`, then user-supplied catch observation error is applied to Operating Model catches. If `FALSE`, then no observation error is applied. There are two possible inputs: either an unnamed `logical` element or a vector where there is a named `logical` element for each observed stock. If an unnamed `logical` element is supplied, MixME applies this selection to each stock.
 
 ### use_idx_residuals
+
+This is a `logical` argument. If `TRUE`, then user-supplied survey index observation error is applied to simulated survey indices. If `FALSE`, then no observation error is applied. There are two possible inputs: either an unnamed `logical` element or a vector where there is a named `logical` element for each observed stock. If an unnamed `logical` element is supplied, MixME applies this selection to each stock.
+
 ### use_om_weights
 
-This is a `logical` argument.
+This is a `logical` argument. If `TRUE`, then catch weights are updated from the Operating Model. This is important if changes in fleet activity or overquota discarding leads to changes in the individual mean landings and discards weights at age, which are not reflected in the user-supplied OEM observation object.
+
+There are two possible inputs: either an unnamed `logical` element or a vector where there is a named `logical` element for each observed stock. If an unnamed `logical` element is supplied, MixME applies this selection to each stock.
+
+> [!NOTE]
+> The value of **use_om_weights** is if you want to use an `FLStock` observation structure and perfect observations of landings and discards weights, but potentially observations with error of other stock properties. If the observation structure is taken from the OM, catch weights are automatically up-to-date.
 
 ### catch_timing
 
