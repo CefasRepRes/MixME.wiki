@@ -65,4 +65,16 @@ This is a named `list` with an element for each observed stock. Each element is 
 
 The OEM is applied iteratively over each stock. This imposes the constraint that observations of one stock cannot depend on the observations of another stock. This assumption is probably fine for the vast, vast majority of mixed fisheries MSE.
 
+Depending on the input arguments, stock observations are generated and coerced into either a user-supplied OEM observation structure or an observation structure that is derived from the operating model.
+
+## User-supplied `FLStock`
+
+The processing steps are:
+1. extract stock landings and discards numbers for each fleet from the OM
+2. (optional) update discard and catch individual mean weights at age from the OM
+3. (optional) apply fleet-specific catch observation error and calculate total landings and discards numbers.
+
+> [!NOTE]
+> Catch observation uncertainty is assumed to result from uncertainty around discards estimates. This means that the landings fraction and discards numbers will vary across replicates, but landings numbers will not. This is quite a strong assumption that might be revised in future versions of MixME.
+
 # Outputs
