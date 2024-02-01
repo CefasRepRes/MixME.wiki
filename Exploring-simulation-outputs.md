@@ -198,4 +198,4 @@ Overall, we can see that it is easy to run, modify and interpret MixME simulatio
 
 # Notes
 
-[<sup>1</sup>](https://github.com/CefasRepRes/MixME/wiki/Exploring-simulation-outputs#check-simulation-quality): This is not surprising. The manage procedure is returning a fixed catch target for each stock. There is no stock-estimation or short-term forecast to go awry. 
+[<sup>1</sup>](https://github.com/CefasRepRes/MixME/wiki/Exploring-simulation-outputs#check-simulation-quality): This is not surprising. The management procedure is returning a fixed catch target for each stock. There is no stock-estimation or short-term forecast to go awry. 
