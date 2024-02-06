@@ -32,13 +32,13 @@ This allows for easy calculation of overall species selection patterns. The flee
 
 $$F_{f,s,a,y} = Sel_{f,s,a,y} \cdot q_{f,s,y} \cdot E_{f,y}$$
 
-where $q$ is the fleet- and stock-specific catchability, and $E$ is the fleet effort. The catch $C$ for each fleet is given by the Baranov catch equation:
+where $q$ is the fleet- and stock-specific catchability, and $E$ is the fleet effort. The catch numbers $C$ for each fleet is given by the Baranov catch equation:
 
 $$C_{f,s,a,y} = \frac{F_{f,s,a,y}}{F_{s,a,y} + M_{s,a,y}} \cdot N_{s,a,y}\left(1-\exp^{-(F_{s,a,y}+M_{s,a,y})}\right)$$
 
 ## Effort dynamics
 
-Fleet-specific effort is constrained by the availability of quota.
+Fleet-specific effort is constrained by the availability of quota $Q$.
 
 ## Discarding processes
 
@@ -65,12 +65,13 @@ D_{f,s,a,y} = C_{f,s,a,y} (1 - \delta_{f,s,a,y})
 \end{align}
 $$
 
-where $\delta$ is the landings fraction. The overall mass of landings and discards is:
+where $\delta$ is the landings fraction. The overall masses of landings $L^w$, discards $D^w$  and catch $C^w$ are:
 
 $$
 \begin{align}
 L_{f,s,a,y}^w = L_{f,s,a,y} \cdot w_{f,s,a,y}^d \\
-D_{f,s,a,y}^w = D_{f,s,a,y} \cdot w_{f,s,a,y}^l
+D_{f,s,a,y}^w = D_{f,s,a,y} \cdot w_{f,s,a,y}^l \\
+C_{f,s,a,y}^w = L_{f,s,a,y}^w + D_{f,s,a,y}^w
 \end{align}
 $$
 
@@ -84,12 +85,12 @@ Over-quota discarding only occurs if quota is exceeded. The calculations of over
 
 If advice is landings-based, the mass of over-quota catch $O_{f,s,y}$ of each stock $s$ caught by each fleet $f$ is given by:
 
-$$O_{f,s,y} = \sum_a\left(L_{f,s,a,y} \cdot w^l_{f,s,a,y}\right)- Q_{f,s,y}$$
+$$O_{f,s,y} = \sum_a\left(L^w_{f,s,a,y} \cdot w^l_{f,s,a,y}\right)- Q_{f,s,y}$$
 
-where $L_{f,s,a}$ is numbers at age and $w^l_{f,s,a}$ is the individual mean weight of the marketable catch by stock and fleet, and $Q_{f,s}$ is the stock-specific quota for each fleet. The over-quota biomass at age $B^o_{f,s,a}$ for each stock and fleet may then be estimated given the proportional distribution of marketable biomass across ages:
+where $L_{f,s,a}$ is numbers at age and $w^l_{f,s,a}$ is the individual mean weight of the marketable catch by stock and fleet, and $Q_{f,s}$ is the stock-specific quota for each fleet. The age-structured mass of over-quota catch $O_{f,s,a,y}$ for each stock and fleet may then be estimated given the proportional distribution of marketable biomass across ages:
 
 \begin{equation}
-    B^o_{f,s} = \left(\sum_a^A\left(L_{f,s,a} \cdot w^l_{f,s,a}\right)- Q_{f,s}\right)\frac{L_{f,s,a} \cdot w^l_{f,s,a}}{\sum_a^A\left(L_{f,s,a} \cdot w^l_{f,s,a}\right)}
+    O_{f,s,a,y} = \left(\sum_a(L^w_{f,s,a,y})- Q_{f,s,y}\right)\frac{L_{f,s,a} \cdot w^l_{f,s,a}}{\sum_a^A\left(L_{f,s,a} \cdot w^l_{f,s,a}\right)}
 \end{equation}
 
 Partitioning is carried out in terms of the proportional distribution of biomass rather than numbers to avoid spuriously inflating the biomass of younger age classes, where harvested numbers are typically higher but comprising smaller individuals than older ages. The over-quota numbers at age $N^o_{f,s,a}$ for each stock and fleet are therefore given by:
