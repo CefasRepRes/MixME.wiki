@@ -123,7 +123,7 @@ where $L^w_{f,s,a,y}$ and $D^w_{f,s,a,y}$ are the masses of marketable and non-m
 $$
 \begin{align}
     L_{f,s,a,y}^{w,o} &= C_{f,s,y}^{w,o} \left(\frac{L_{f,s,a,y}^w}{\sum_a{L_{f,s,a,y}^w}}\right)\left(\frac{L_{f,s,a,y}^w}{L_{f,s,a,y}^w + D_{f,s,a,y}^w}\right) \\
-    D_{f,s,a,y}^{w,o} &= C_{f,s,y}^{w,o} \left(\frac{D_{f,s,a,y}^w}{\sum_a{D_{f,s,a,y}^w}}\right)\left(\frac{L_{f,s,a,y}^w}{L_{f,s,a,y}^w + D_{f,s,a,y}^w}\right)
+    D_{f,s,a,y}^{w,o} &= C_{f,s,y}^{w,o} \left(\frac{D_{f,s,a,y}^w}{\sum_a{D_{f,s,a,y}^w}}\right)\left(1 - \frac{L_{f,s,a,y}^w}{L_{f,s,a,y}^w + D_{f,s,a,y}^w}\right)
 \end{align}
 $$
 
