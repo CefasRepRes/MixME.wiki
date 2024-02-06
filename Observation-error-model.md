@@ -65,7 +65,7 @@ This is a named `list` with an element for each observed stock. Each element is 
 
 The OEM is applied iteratively over each stock. This imposes the constraint that observations of one stock cannot depend on the observations of another stock. This assumption is probably fine for the vast, vast majority of mixed fisheries MSE.
 
-Depending on the input arguments, stock observations are generated and coerced into either a user-supplied OEM observation structure or an observation structure that is derived from the operating model.
+Depending on the input arguments, stock observations are generated and coerced into either a user-supplied OEM observation structure or an observation structure that is derived from the operating model. The specific methods used to generate stock and survey observations are largely adapted from WKNSMSE ([2019](https://ices-library.figshare.com/articles/report/Workshop_on_North_Sea_Stocks_Management_Strategy_Evaluation_WKNSMSE_/18621668)). 
 
 ## Catch observations
 
