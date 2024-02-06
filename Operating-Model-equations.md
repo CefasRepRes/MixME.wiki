@@ -122,8 +122,8 @@ where $L^w_{f,s,a,y}$ and $D^w_{f,s,a,y}$ are the masses of marketable and non-m
 
 $$
 \begin{align}
-    L^{w,o}_{f,s,a,y} &= C_{f,s}^{w,o} \left(\frac{L_{f,s,a}^{w,o}}{\sum_a{L_{f,s,a}^{w,o}}}\right)\left(\frac{B^l_{f,s,a}}{B^l_{f,s,a} + B^d_{f,s,a}}\right) \\
-    D^{w,o}_{f,s,a,y} &= C_{f,s}^{w,o} \left(\frac{D_{f,s,a}^{w,o}}{\sum_a{B^d_{f,s,a}}}\right)\left(\frac{B^l_{f,s,a}}{B^l_{f,s,a} + B^d_{f,s,a}}\right)
+    L^{w,o}_{f,s,a,y} &= C_{f,s,y}^{w,o} \left(\frac{L_{f,s,a,y}^w}{\sum_a{L_{f,s,a,y}^o}}\right)\left(\frac{L_{f,s,a}^w}{L_{f,s,a}^w + D_{f,s,a}^w}\right) \\
+    D^{w,o}_{f,s,a,y} &= C_{f,s,y}^{w,o} \left(\frac{D_{f,s,a,y}^w}{\sum_a{D_{f,s,a,y}^o}}\right)\left(\frac{L_{f,s,a}^w}{L_{f,s,a}^w + D_{f,s,a}^w}\right)
 \end{align}
 $$
 
