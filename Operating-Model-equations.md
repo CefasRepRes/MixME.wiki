@@ -60,7 +60,7 @@ In the absence of over-quota discarding, landings $L_{f,s,a,y}$ and discards $D_
 
 $$
 \begin{align}
-L_{f,s,a,y} = C_{f,s,a,y} \cdot \delta_{f,s,a,y}
+L_{f,s,a,y} = C_{f,s,a,y} \cdot \delta_{f,s,a,y} \\
 D_{f,s,a,y} = C_{f,s,a,y} (1 - \delta_{f,s,a,y})
 \end{align}
 $$
@@ -69,7 +69,7 @@ where $\delta$ is the landings fraction. The overall mass of landings and discar
 
 $$
 \begin{align}
-L_{f,s,a,y}^w = L_{f,s,a,y} \cdot w_{f,s,a,y}^d
+L_{f,s,a,y}^w = L_{f,s,a,y} \cdot w_{f,s,a,y}^d \\
 D_{f,s,a,y}^w = D_{f,s,a,y} \cdot w_{f,s,a,y}^l
 \end{align}
 $$
@@ -82,11 +82,9 @@ Over-quota discarding only occurs if quota is exceeded. The calculations of over
 
 #### landings-based advice
 
-If advice is landings-based, then only the marketable catches that exceed quota are considered 'over-quota' because unmarketable catch does not consume quota. The overall over-quota biomass $B^o_{f,s}$ of each stock $s$ caught by each fleet $f$ is given by:
+If advice is landings-based, the mass of over-quota catch $O_{f,s,y}$ of each stock $s$ caught by each fleet $f$ is given by:
 
-\begin{equation}
-    B^o_{f,s} = \sum_a^A\left(L_{f,s,a} \cdot w^l_{f,s,a}\right)- Q_{f,s}
-\end{equation}
+$$O_{f,s,y} = \sum_a\left(L_{f,s,a,y} \cdot w^l_{f,s,a,y}\right)- Q_{f,s,y}$$
 
 where $L_{f,s,a}$ is numbers at age and $w^l_{f,s,a}$ is the individual mean weight of the marketable catch by stock and fleet, and $Q_{f,s}$ is the stock-specific quota for each fleet. The over-quota biomass at age $B^o_{f,s,a}$ for each stock and fleet may then be estimated given the proportional distribution of marketable biomass across ages:
 
