@@ -36,3 +36,4 @@ $$C_{f,s,a,y} = \frac{F_{f,s,a,y}}{F_{s,a,y} + M_{s,a,y}} \cdot N_{s,a,y}\left(1
 
 # Fishing fleet dynamics
 
+Fleet-specific effort is constrained by the availability of quota.
