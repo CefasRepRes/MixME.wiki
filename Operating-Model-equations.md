@@ -56,9 +56,33 @@ In MixME, non-target and and regulatory discarding are described by the landings
 
 ### Landings fraction
 
-two discarding processes are applied separately, but discards numbers and weights from each process are then combined. \texttt{discards.n}. However, the total weight of overquota discards for each stock is tracked and recorded over the course of the simulation.
+In the absence of over-quota discarding, landings $L_{f,s,a,y}$ and discards $D_{f,s,a,y}$ numbers at age are given by:
 
-High-grade discarding is assumed to occur as a proportion of catches, defined by the landings selection at age. The \texttt{discards.wt} slot of the \texttt{FLCatch} object stores the individual mean weights at age of high-grade discards. Over-quota discarding only occurs if quota is exceeded. The calculation of over-quota discards will depend on the advice basis. If advice is landings-based, then only the marketable catches that exceed quota are considered 'over-quota' because unmarketable catch does not consume quota. The overall over-quota biomass $B^o_{f,s}$ of each stock $s$ caught by each fleet $f$ is given by:
+$$
+\begin{align}
+L_{f,s,a,y} = C_{f,s,a,y} \cdot \delta_{f,s,a,y}
+D_{f,s,a,y} = C_{f,s,a,y} (1 - \delta_{f,s,a,y})
+\end{align}
+$$
+
+where $\delta$ is the landings fraction. The overall mass of landings and discards is:
+
+$$
+\begin{align}
+L_{f,s,a,y}^w = L_{f,s,a,y} \cdot w_{f,s,a,y}^d
+D_{f,s,a,y}^w = D_{f,s,a,y} \cdot w_{f,s,a,y}^l
+\end{align}
+$$
+
+where $w^l$ and $w^d$ are the stock- and fleet-specific individual mean weight of landing and discards, respectively.
+
+### Over-quota discarding
+
+Over-quota discarding only occurs if quota is exceeded. The calculations of over-quota discards will depend on the advice basis. If advice is landings-based, then only the marketable catches that exceed quota are considered 'over-quota' because unmarketable catch does not consume quota. If advice is catch-based, then both marketable and non-marketable fish that exceed quota are considered 'over-quota'.
+
+#### landings-based advice
+
+If advice is landings-based, then only the marketable catches that exceed quota are considered 'over-quota' because unmarketable catch does not consume quota. The overall over-quota biomass $B^o_{f,s}$ of each stock $s$ caught by each fleet $f$ is given by:
 
 \begin{equation}
     B^o_{f,s} = \sum_a^A\left(L_{f,s,a} \cdot w^l_{f,s,a}\right)- Q_{f,s}
@@ -82,7 +106,7 @@ Over-quota catch contributes to overall discards, and the individual mean weight
     w^d_{f,s,a} = \left( w^{d*}_{f,s,a} \cdot \left(1 - \frac{N^o_{f,s,a}}{D_{f,s,a} + N^o_{f,s,a}} \right) \right) + \left( w^l_{f,s,a} \cdot \left(\frac{N^o_{f,s,a}}{D_{f,s,a} + N^o_{f,s,a}} \right) \right)
 \end{equation}
 
-If advice is catch-based, then both marketable and non-marketable fish that exceed quota are considered 'over-quota', and over-quota biomass is:
+If advice is catch-based, over-quota biomass is:
 
 \begin{equation}
     B^o_{f,s} = \sum_a^A\left(L_{f,s,a} \cdot w^l_{f,s,a} + D_{f,s,a} \cdot w^d_{f,s,a}\right)- Q_{f,s}
