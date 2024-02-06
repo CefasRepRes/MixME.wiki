@@ -149,5 +149,5 @@ $$
 Finally, the overall discards weight at age is updated:
 
 $$
-w_{f,s,a,y}^{d*} = \left( w^d_{f,s,a,y} \cdot \left(1 - \frac{D^o_{f,s,a,y} + D_{f,s,a,y}}{L^o_{f,s,a,y} + D^o_{f,s,a,y} + D_{f,s,a}} \right) \right) + \left( w^l_{f,s,a,y} \cdot \left(\frac{D^o_{f,s,a,y} + D_{f,s,a,y}}{L^o_{f,s,a,y} + D^o_{f,s,a,y} + D_{f,s,a,y}} \right) \right)
+w_{f,s,a,y}^{d*} = \left( w^d_{f,s,a,y} \cdot \left(1 - \frac{L^o_{f,s,a,y}}{L^o_{f,s,a,y} + D_{f,s,a,y}} \right) \right) + \left( w^l_{f,s,a,y} \cdot \left(\frac{L^o_{f,s,a,y}}{L^o_{f,s,a,y} + D_{f,s,a,y}} \right) \right)
 $$
