@@ -83,19 +83,28 @@ Over-quota discarding only occurs if quota is exceeded. The calculations of over
 
 #### Landings-based advice
 
-If advice is landings-based, the mass of over-quota catch $O_{f,s,y}$ of each stock $s$ caught by each fleet $f$ is given by:
+If advice is landings-based, the mass of over-quota catch $C_{f,s,y}^{w,o}$ of each stock $s$ caught by each fleet $f$ is given by:
 
-$$O_{f,s,y}^w = \sum_a(L^w_{f,s,a,y})- Q_{f,s,y}$$
+$$C_{f,s,y}^{w,o} = \sum_a(L^w_{f,s,a,y})- Q_{f,s,y}$$
 
 where $L_{f,s,a,y}^w$ is the mass of marketable catch by stock and fleet, and $Q_{f,s}$ is the stock-specific quota for each fleet. The age-structured mass of over-quota catch $O_{f,s,a,y}$ for each stock and fleet may then be estimated given the proportional distribution of marketable biomass across ages:
 
 $$
-O_{f,s,a,y}^w = \left(\sum_a(L^w_{f,s,a,y})- Q_{f,s,y}\right)\frac{L^w_{f,s,a,y}}{\sum_a(L^w_{f,s,a,y})}
+C_{f,s,a,y}^{w,o} = \left(\sum_a(L^w_{f,s,a,y})- Q_{f,s,y}\right)\frac{L^w_{f,s,a,y}}{\sum_a(L^w_{f,s,a,y})}
 $$
 
-Partitioning is carried out in terms of the proportional distribution of biomass rather than numbers to avoid spuriously inflating the biomass of younger age classes, where harvested numbers are typically higher but comprise smaller individuals compared to older age classes. The over-quota numbers at age $O_{f,s,a,y}$ for each stock and fleet are therefore given by:
+Partitioning is carried out in terms of the proportional distribution of biomass rather than numbers to avoid spuriously inflating the biomass of younger age classes, where harvested numbers are typically higher but comprise smaller individuals compared to older age classes. The over-quota numbers at age $C_{f,s,a,y}^o$ for each stock and fleet are therefore given by:
 
-$$O_{f,s,a,y} = \frac{O^w_{f,s,a,y}}{w^l_{f,s,a,y}}$$
+$$C_{f,s,a,y}^o = \frac{O^w_{f,s,a,y}}{w^l_{f,s,a,y}}$$
+
+The updated landings and discards numbers at age given over-quota discarding are:
+
+$$
+\begin{align}
+L^*_{f,s,a,y} = L_{f,s,a,y} - C_{f,s,a,y}^o \\
+D^*_{f,s,a,y} = D_{f,s,a,y} + C_{f,s,a,y}^o
+\end{align}
+$$
 
 Over-quota catch contributes to overall discards, and the individual mean weight at age of discards by stock and fleet in that year should be updated to reflect the discarding of marketable-sized fish. The updated individual mean weight at age of discards $w_{f,s,a,y}^{d*}$ is therefore a weighted average of marketable $w^l_{f,s,a,y}$ and non-marketable $w^d_{f,s,a,y}$ individual mean weight at age:
 
