@@ -95,7 +95,7 @@ $$
 
 Partitioning is carried out in terms of the proportional distribution of biomass rather than numbers to avoid spuriously inflating the biomass of younger age classes, where harvested numbers are typically higher but comprise smaller individuals compared to older age classes. The over-quota numbers at age $C_{f,s,a,y}^o$ for each stock and fleet are therefore given by:
 
-$$C_{f,s,a,y}^o = \frac{O^w_{f,s,a,y}}{w^l_{f,s,a,y}}$$
+$$C_{f,s,a,y}^o = \frac{C_{f,s,a,y}^{w,o}}{w^l_{f,s,a,y}}$$
 
 The updated landings and discards numbers at age given over-quota discarding are:
 
