@@ -43,18 +43,20 @@ Fleet-specific effort is constrained by the availability of quota.
 ## Discarding processes
 
 Discarding processes, the disposal of a portion of catch at sea, can be broadly divided into several categories:
-1. **non-target*: the discarding of species of little or no commercial value
+1. **non-target**: the discarding of species of little or no commercial value
 2. **regulatory**: the discarding of undersized fish from managed stocks to comply with landing regulations
 3. **high-grading**: the discarding of lower-value (but still marketable) fish in favour of more valuable fish to achieve landings of higher commercial value
 4. **over-quota**: discarding of marketable catch in response to restrictive quota. This allows the vessel to keep fishing, potentially to target more valuable fish and maximise the overall value of the landed catch
 
-Within fisheries models, discarding processes are typically described by the the proportion of catch that is landed, also known as the landings fraction. Objects in the FLR ecosystem track the numbers of landed and discarded fish. Landings and discards have distinct weights at age, with discards having a lower weight than landings to reflect the smaller-sized fish, and the overall catch weight for a given age class is the weighted mean of the landings and discards weights. These numbers are typically summarised or modelled from empirical data, and worked up in assessment working groups.
+Within fisheries models, discarding processes are typically described by the proportion of catch that is landed, also known as the landings fraction. Objects in the FLR ecosystem track the numbers of landed and discarded fish. Landings and discards have distinct weights at age, with discards having a lower weight than landings to reflect the smaller-sized fish, and the overall catch weight for a given age class is the weighted mean of the landings and discards weights. These numbers are typically summarised or modelled from empirical data, and worked up in assessment working groups.
 
 However, when over-quota discarding occurs, these are fish of marketable size that would be landed if quota were available. It may be expected that the individual sizes of over-quota discards will be closer to those of landed fish than high-grade discards.
 
+In MixME, non-target and and regulatory discarding are described by the landings fraction, whereas over-quota discarding is modelled dynamically. High-grading is not explicitly modelled in MixME. 
+
 ### Landings fraction
 
-In MixME, the two discarding processes are applied separately, but discards numbers and weights from each process are then combined. \texttt{discards.n}. However, the total weight of overquota discards for each stock is tracked and recorded over the course of the simulation.
+two discarding processes are applied separately, but discards numbers and weights from each process are then combined. \texttt{discards.n}. However, the total weight of overquota discards for each stock is tracked and recorded over the course of the simulation.
 
 High-grade discarding is assumed to occur as a proportion of catches, defined by the landings selection at age. The \texttt{discards.wt} slot of the \texttt{FLCatch} object stores the individual mean weights at age of high-grade discards. Over-quota discarding only occurs if quota is exceeded. The calculation of over-quota discards will depend on the advice basis. If advice is landings-based, then only the marketable catches that exceed quota are considered 'over-quota' because unmarketable catch does not consume quota. The overall over-quota biomass $B^o_{f,s}$ of each stock $s$ caught by each fleet $f$ is given by:
 
