@@ -95,9 +95,7 @@ $$
 
 Partitioning is carried out in terms of the proportional distribution of biomass rather than numbers to avoid spuriously inflating the biomass of younger age classes, where harvested numbers are typically higher but comprise smaller individuals compared to older age classes. The over-quota numbers at age $O_{f,s,a,y}$ for each stock and fleet are therefore given by:
 
-\begin{equation}
-    O_{f,s,a,y} = \frac{O^w_{f,s,a,y}}{w^l_{f,s,a,y}}
-\end{equation}
+$$O_{f,s,a,y} = \frac{O^w_{f,s,a,y}}{w^l_{f,s,a,y}}$$
 
 Over-quota catch contributes to overall discards, and the individual mean weight at age of discards by stock and fleet in that year should be updated to reflect the discarding of marketable-sized fish. The updated individual mean weight at age of discards $w_{f,s,a,y}^{d*}$ is therefore a weighted average of marketable $w^l_{f,s,a,y}$ and non-marketable $w^d_{f,s,a,y}$ individual mean weight at age:
 
@@ -107,11 +105,9 @@ $$
 
 #### Catch-based advice
 
-If advice is catch-based, over-quota biomass is:
+If advice is catch-based, the mass of over-quota catch is:
 
-\begin{equation}
-    B^o_{f,s} = \sum_a^A\left(L_{f,s,a} \cdot w^l_{f,s,a} + D_{f,s,a} \cdot w^d_{f,s,a}\right)- Q_{f,s}
-\end{equation}
+$$O^w_{f,s,y} = \sum_a\left(L^w_{f,s,a,y} + D^w_{f,s,a,y}\right)- Q_{f,s}$$
 
 where $D_{f,s,a}$ is numbers at age and $w^{d*}_{f,s,a}$ is the individual mean weight of the non-marketable catch by stock and fleet. Hence, $B^o_{f,s}$ is composed of both marketable $B^{o,l}_{f,s,a}$ and non-marketable fish $B^{o,d}_{f,s,a}$ that must be considered separately because the two fractions may have a very different individual mean weight at age structure.
 
