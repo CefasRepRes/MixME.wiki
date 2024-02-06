@@ -1,0 +1,1 @@
+In MixME, non-target and and regulatory discarding are described by the landings fraction, whereas over-quota discarding is modelled dynamically. The discards given by the landings fraction are calculated first, and over-quota discards are then calculated if over-quota discarding occurs. High-grading is not explicitly modelled in MixME. 
