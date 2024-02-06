@@ -17,7 +17,7 @@
 
 **Technical Manual**
 1. [Operating model](https://github.com/CefasRepRes/MixME/wiki/Operating-Model-equations)
-2. [Observation error model]
+2. [Observation error model](https://github.com/CefasRepRes/MixME/wiki/Observation-Error-Model-equations)
 
 **MixME Development**
 * [Future-Development-of-MixME](https://github.com/CefasRepRes/MixME/wiki/Future-Development-of-MixME)
