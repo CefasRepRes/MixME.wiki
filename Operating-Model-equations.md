@@ -127,7 +127,7 @@ $$
 \end{align}
 $$
 
-This yields the numbers of over-quota marketable $L_{f,s,a,y}^{w,o}$ and non-marketable $D_{f,s,a,y}^{w,o}$ discards:
+This yields the numbers of over-quota marketable $L_{f,s,a,y}^o$ and non-marketable $D_{f,s,a,y}^o$ discards:
 
 $$
 \begin{align}
@@ -136,8 +136,18 @@ D^o_{f,s,a,y} &= \frac{D_{f,s,a,y}^{w,o}}{w^d_{f,s,a,y}}
 \end{align}
 $$
 
-Finally the overall discards weight at age is updated:
+The updated landings and discards numbers at age given over-quota discarding are:
 
 $$
-    w^d_{f,s,a} = \left( w^{d*}_{f,s,a} \cdot \left(1 - \frac{N^{o,d}_{f,s,a} + D_{f,s,a}}{N^{o,l}_{f,s,a} + N^{o,d}_{f,s,a} + D_{f,s,a}} \right) \right) + \left( w^l_{f,s,a} \cdot \left(\frac{N^{o,d}_{f,s,a} + D_{f,s,a}}{N^{o,l}_{f,s,a} + N^{o,d}_{f,s,a} + D_{f,s,a}} \right) \right)
+\begin{align}
+L_{f,s,a,y}^* = L_{f,s,a,y} - L^o_{f,s,a,y} \\
+D_{f,s,a,y}^* = D_{f,s,a,y} + L^o_{f,s,a,y}
+\end{align}
+$$
+
+
+Finally, the overall discards weight at age is updated:
+
+$$
+w_{f,s,a,y}^{d*} = \left( w^d_{f,s,a,y} \cdot \left(1 - \frac{D^o_{f,s,a,y} + D_{f,s,a,y}}{L^o_{f,s,a,y} + D^o_{f,s,a,y} + D_{f,s,a}} \right) \right) + \left( w^l_{f,s,a,y} \cdot \left(\frac{D^o_{f,s,a,y} + D_{f,s,a,y}}{L^o_{f,s,a,y} + D^o_{f,s,a,y} + D_{f,s,a,y}} \right) \right)
 $$
