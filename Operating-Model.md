@@ -1,0 +1,1 @@
+In MixME, discards are calculated from the proportion of catch retained (the landings fraction) and over-quota discarding. The discards given by the landings fraction are calculated first, and over-quota discards are then calculated if over-quota discarding occurs.
