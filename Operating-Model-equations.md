@@ -101,8 +101,8 @@ The updated landings and discards numbers at age given over-quota discarding are
 
 $$
 \begin{align}
-L^*_{f,s,a,y} = L_{f,s,a,y} - C_{f,s,a,y}^o \\
-D^*_{f,s,a,y} = D_{f,s,a,y} + C_{f,s,a,y}^o
+L_{f,s,a,y}^* = L_{f,s,a,y} - C_{f,s,a,y}^o \\
+D_{f,s,a,y}^* = D_{f,s,a,y} + C_{f,s,a,y}^o
 \end{align}
 $$
 
@@ -116,9 +116,9 @@ $$
 
 If advice is catch-based, the mass of over-quota catch is:
 
-$$O^w_{f,s,y} = \sum_a\left(L^w_{f,s,a,y} + D^w_{f,s,a,y}\right)- Q_{f,s}$$
+$$C_{f,s,y}^{w,o} = \sum_a\left(L^w_{f,s,a,y} + D^w_{f,s,a,y}\right)- Q_{f,s,y}$$
 
-where $L^w_{f,s,a,y}$ and $D^w_{f,s,a,y}$ are the masses of marketable and non-marketable catch by stock and fleet. Hence, $O^w_{f,s,y}$ is composed of both marketable $O_{f,s,a,y}^{w,l}$ and non-marketable fish $O_{f,s,a}^{w,d}$ that must be considered separately because the two fractions may have a very different individual mean weight at age structure.
+where $L^w_{f,s,a,y}$ and $D^w_{f,s,a,y}$ are the masses of marketable and non-marketable catch by stock and fleet. Hence, $C_{f,s,y}^{w,o}$ is composed of both marketable $L_{f,s,a,y}^{w,o}$ and non-marketable fish $D_{f,s,a,y}^{w,o}$ that must be considered separately because the two fractions may have a very different individual mean weight at age structure.
 
 $$
 \begin{align}
