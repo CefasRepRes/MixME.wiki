@@ -16,7 +16,9 @@ $$
 
 where $R$ is the number of recruits predicted from a stock-recruitment relationship, $F$ is the instantaneous rate of fishing mortality and $M$ is the instantaneous rate of natural mortality.
 
-# Harvesting
+# Fishing fleet dynamics
+
+## Harvesting
 
 The overall rate of fishing mortality for each age group of a given population is the sum of the fleet-specific partial fishing mortalities,
 
@@ -34,23 +36,23 @@ where $q$ is the fleet- and stock-specific catchability, and $E$ is the fleet ef
 
 $$C_{f,s,a,y} = \frac{F_{f,s,a,y}}{F_{s,a,y} + M_{s,a,y}} \cdot N_{s,a,y}\left(1-\exp^{-(F_{s,a,y}+M_{s,a,y})}\right)$$
 
-# Fishing fleet dynamics
+## Effort dynamics
 
 Fleet-specific effort is constrained by the availability of quota.
 
-# Discarding processes
+## Discarding processes
 
-encompasses both the discarding of species of little or no commercial value and the selective discarding of fish from commercially valuable stocks. Such selective discarding has been the subject of extensive empirical(?) modelling work and can be broadly divided into two types of behaviours. 
+Discarding processes, the disposal of a portion of catch at sea, can be broadly divided into several categories:
+1. **non-target*: the discarding of species of little or no commercial value
+2. **regulatory**: the discarding of undersized fish from managed stocks to comply with landing regulations
+3. **high-grading**: the discarding of lower-value (but still marketable) fish in favour of more valuable fish to achieve landings of higher commercial value
+4. **over-quota**: discarding of marketable catch in response to restrictive quota. This allows the vessel to keep fishing, potentially to target more valuable fish and maximise the overall value of the landed catch
 
-Firstly, high-grading is discarding of low-value catch in favour of more valuable fish. These may be individuals that fall below a size or weight management threshold or that have limited market value. In many cases, high-grading is carried out to enable landings of higher commercial value.
-
-Secondly, over-quota discarding is the discarding of marketable catch in response to restrictive quota, and occurs to enable the vessel to keep fishing, potentially targeting more valuable fish and maximise the overall value of the landed catch.
-
-(\cite{Batsleer2015}).
-
-Within fisheries models, the two discarding processes are typically summarised into a single landings fraction, or discards fraction, the proportion of catch that is landed. Objects in the FLR ecosystem track the numbers of landed and discarded fish. Landings and discards have distinct weights at age, with discards having a lower weight than landings to reflect the smaller-sized fish, and the overall catch weight for a given age class is the weighted mean of the landings and discards weights. These numbers are all summaries or modelled from empirical data, worked up in assessment working groups.
+Within fisheries models, discarding processes are typically described by the the proportion of catch that is landed, also known as the landings fraction. Objects in the FLR ecosystem track the numbers of landed and discarded fish. Landings and discards have distinct weights at age, with discards having a lower weight than landings to reflect the smaller-sized fish, and the overall catch weight for a given age class is the weighted mean of the landings and discards weights. These numbers are typically summarised or modelled from empirical data, and worked up in assessment working groups.
 
 However, when over-quota discarding occurs, these are fish of marketable size that would be landed if quota were available. It may be expected that the individual sizes of over-quota discards will be closer to those of landed fish than high-grade discards.
+
+### Landings fraction
 
 In MixME, the two discarding processes are applied separately, but discards numbers and weights from each process are then combined. \texttt{discards.n}. However, the total weight of overquota discards for each stock is tracked and recorded over the course of the simulation.
 
