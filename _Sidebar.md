@@ -15,5 +15,9 @@
 6. [Harvest control rule module]
 7. [Advice implementation module]
 
+**Technical Manual**
+1. [Operating model](https://github.com/CefasRepRes/MixME/wiki/Operating-Model)
+2. [Observation error model]
+
 **MixME Development**
 * [Future-Development-of-MixME](https://github.com/CefasRepRes/MixME/wiki/Future-Development-of-MixME)
