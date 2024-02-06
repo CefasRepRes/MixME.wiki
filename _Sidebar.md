@@ -9,14 +9,14 @@
 **User Manual**
 1. [Introduction to MixME](https://github.com/CefasRepRes/MixME/wiki/Introduction-to-MixME)
 2. [MixME simulation loop](https://github.com/CefasRepRes/MixME/wiki/MixME-simulation-loop)
-3. [Operating model]
+3. [Operating model](https://github.com/CefasRepRes/MixME/wiki/Operating-Model)
 4. [Observation error model](https://github.com/CefasRepRes/MixME/wiki/Observation-error-model)
 5. [Stock estimation module]
 6. [Harvest control rule module]
 7. [Advice implementation module]
 
 **Technical Manual**
-1. [Operating model](https://github.com/CefasRepRes/MixME/wiki/Operating-Model)
+1. [Operating model](https://github.com/CefasRepRes/MixME/wiki/Operating-Model-equations)
 2. [Observation error model]
 
 **MixME Development**
