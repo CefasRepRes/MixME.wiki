@@ -122,22 +122,22 @@ where $L^w_{f,s,a,y}$ and $D^w_{f,s,a,y}$ are the masses of marketable and non-m
 
 $$
 \begin{align}
-    L_{f,s,a,y}^{w,o} &= C_{f,s,y}^{w,o} \left(\frac{L_{f,s,a,y}^w}{\sum_a{L_{f,s,a,y}^o}}\right)\left(\frac{L_{f,s,a}^w}{L_{f,s,a}^w + D_{f,s,a}^w}\right) \\
-    D_{f,s,a,y}^{w,o} &= C_{f,s,y}^{w,o} \left(\frac{D_{f,s,a,y}^w}{\sum_a{D_{f,s,a,y}^o}}\right)\left(\frac{L_{f,s,a}^w}{L_{f,s,a}^w + D_{f,s,a}^w}\right)
+    L_{f,s,a,y}^{w,o} &= C_{f,s,y}^{w,o} \left(\frac{L_{f,s,a,y}^w}{\sum_a{L_{f,s,a,y}^w}}\right)\left(\frac{L_{f,s,a}^w}{L_{f,s,a}^w + D_{f,s,a}^w}\right) \\
+    D_{f,s,a,y}^{w,o} &= C_{f,s,y}^{w,o} \left(\frac{D_{f,s,a,y}^w}{\sum_a{D_{f,s,a,y}^w}}\right)\left(\frac{L_{f,s,a}^w}{L_{f,s,a}^w + D_{f,s,a}^w}\right)
 \end{align}
 $$
 
-This yields the numbers of over-quota marketable and non-marketable discards:
+This yields the numbers of over-quota marketable $L_{f,s,a,y}^{w,o}$ and non-marketable $D_{f,s,a,y}^{w,o}$ discards:
 
-\begin{equation}
-    \begin{split}
-        N^{o,l}_{f,s,a} &= \frac{B^{o,l}_{f,s,a}}{w^l_{f,s,a}} \\
-        N^{o,d}_{f,s,a} &= \frac{B^{o,d}_{f,s,a}}{w^{d*}_{f,s,a}}
-    \end{split}
-\end{equation}
+$$
+\begin{align}
+N^{o,l}_{f,s,a} &= \frac{B^{o,l}_{f,s,a}}{w^l_{f,s,a}} \\
+N^{o,d}_{f,s,a} &= \frac{B^{o,d}_{f,s,a}}{w^{d*}_{f,s,a}}
+\end{align}
+$$
 
 Finally the overall discards weight at age is updated:
 
-\begin{equation}
+$$
     w^d_{f,s,a} = \left( w^{d*}_{f,s,a} \cdot \left(1 - \frac{N^{o,d}_{f,s,a} + D_{f,s,a}}{N^{o,l}_{f,s,a} + N^{o,d}_{f,s,a} + D_{f,s,a}} \right) \right) + \left( w^l_{f,s,a} \cdot \left(\frac{N^{o,d}_{f,s,a} + D_{f,s,a}}{N^{o,l}_{f,s,a} + N^{o,d}_{f,s,a} + D_{f,s,a}} \right) \right)
-\end{equation}
+$$
