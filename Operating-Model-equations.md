@@ -109,7 +109,7 @@ $$
 Over-quota catch contributes to overall discards, and the individual mean weight at age of discards by stock and fleet in that year should be updated to reflect the discarding of marketable-sized fish. The updated individual mean weight at age of discards $w_{f,s,a,y}^{d*}$ is therefore a weighted average of marketable $w^l_{f,s,a,y}$ and non-marketable $w^d_{f,s,a,y}$ individual mean weight at age:
 
 $$
-w_{f,s,a,y}^{d*} = \left( w^d_{f,s,a,y} \cdot \left(1 - \frac{O_{f,s,a,y}}{D_{f,s,a,y} + O_{f,s,a,y}} \right) \right) + \left( w^l_{f,s,a,y} \cdot \left(\frac{O_{f,s,a,y}}{D_{f,s,a,y} + O_{f,s,a,y}} \right) \right)
+w_{f,s,a,y}^{d*} = \left( w^d_{f,s,a,y} \cdot \left(1 - \frac{C^o_{f,s,a,y}}{D_{f,s,a,y} + C^o_{f,s,a,y}} \right) \right) + \left( w^l_{f,s,a,y} \cdot \left(\frac{C^o_{f,s,a,y}}{D_{f,s,a,y} + C^o_{f,s,a,y}} \right) \right)
 $$
 
 #### Catch-based advice
@@ -122,8 +122,8 @@ where $L^w_{f,s,a,y}$ and $D^w_{f,s,a,y}$ are the masses of marketable and non-m
 
 $$
 \begin{align}
-    B^{o,l}_{f,s,a} &= B^o_{f,s} \left(\frac{B^l_{f,s,a}}{\sum_a^A{B^l_{f,s,a}}}\right)\left(\frac{B^l_{f,s,a}}{B^l_{f,s,a} + B^d_{f,s,a}}\right) \\
-    B^{o,d}_{f,s,a} &= B^o_{f,s} \left(\frac{B^d_{f,s,a}}{\sum_a^A{B^d_{f,s,a}}}\right)\left(\frac{B^l_{f,s,a}}{B^l_{f,s,a} + B^d_{f,s,a}}\right)
+    L^{w,o}_{f,s,a,y} &= C_{f,s}^{w,o} \left(\frac{L_{f,s,a}^{w,o}}{\sum_a{L_{f,s,a}^{w,o}}}\right)\left(\frac{B^l_{f,s,a}}{B^l_{f,s,a} + B^d_{f,s,a}}\right) \\
+    D^{w,o}_{f,s,a,y} &= C_{f,s}^{w,o} \left(\frac{D_{f,s,a}^{w,o}}{\sum_a{B^d_{f,s,a}}}\right)\left(\frac{B^l_{f,s,a}}{B^l_{f,s,a} + B^d_{f,s,a}}\right)
 \end{align}
 $$
 
