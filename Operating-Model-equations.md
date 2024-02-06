@@ -109,16 +109,14 @@ If advice is catch-based, the mass of over-quota catch is:
 
 $$O^w_{f,s,y} = \sum_a\left(L^w_{f,s,a,y} + D^w_{f,s,a,y}\right)- Q_{f,s}$$
 
-where $D_{f,s,a}$ is numbers at age and $w^{d*}_{f,s,a}$ is the individual mean weight of the non-marketable catch by stock and fleet. Hence, $B^o_{f,s}$ is composed of both marketable $B^{o,l}_{f,s,a}$ and non-marketable fish $B^{o,d}_{f,s,a}$ that must be considered separately because the two fractions may have a very different individual mean weight at age structure.
+where $L^w_{f,s,a,y}$ and $D^w_{f,s,a,y}$ are the masses of marketable and non-marketable catch by stock and fleet. Hence, $O^w_{f,s,y}$ is composed of both marketable $O_{f,s,a,y}^{w,l}$ and non-marketable fish $O_{f,s,a}^{w,d}$ that must be considered separately because the two fractions may have a very different individual mean weight at age structure.
 
-\begin{equation}
-\begin{split}
-    B^l_{f,s,a} &= L_{f,s,a} \cdot w^l_{f,s,a} \\
-    B^d_{f,s,a} &= D_{f,s,a} \cdot w^d*_{f,s,a} \\    
+$$
+\begin{align}
     B^{o,l}_{f,s,a} &= B^o_{f,s} \left(\frac{B^l_{f,s,a}}{\sum_a^A{B^l_{f,s,a}}}\right)\left(\frac{B^l_{f,s,a}}{B^l_{f,s,a} + B^d_{f,s,a}}\right) \\
     B^{o,d}_{f,s,a} &= B^o_{f,s} \left(\frac{B^d_{f,s,a}}{\sum_a^A{B^d_{f,s,a}}}\right)\left(\frac{B^l_{f,s,a}}{B^l_{f,s,a} + B^d_{f,s,a}}\right)
-\end{split}
-\end{equation}
+\end{align}
+$$
 
 This yields the numbers of over-quota marketable and non-marketable discards:
 
