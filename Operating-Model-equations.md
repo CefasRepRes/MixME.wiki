@@ -122,8 +122,8 @@ where $L^w_{f,s,a,y}$ and $D^w_{f,s,a,y}$ are the masses of marketable and non-m
 
 $$
 \begin{align}
-    L_{f,s,a,y}^{w,o} &= C_{f,s,y}^{w,o} \left(\frac{L_{f,s,a,y}^w}{\sum_a{L_{f,s,a,y}^w}}\right)\left(\frac{L_{f,s,a}^w}{L_{f,s,a}^w + D_{f,s,a}^w}\right) \\
-    D_{f,s,a,y}^{w,o} &= C_{f,s,y}^{w,o} \left(\frac{D_{f,s,a,y}^w}{\sum_a{D_{f,s,a,y}^w}}\right)\left(\frac{L_{f,s,a}^w}{L_{f,s,a}^w + D_{f,s,a}^w}\right)
+    L_{f,s,a,y}^{w,o} &= C_{f,s,y}^{w,o} \left(\frac{L_{f,s,a,y}^w}{\sum_a{L_{f,s,a,y}^w}}\right)\left(\frac{L_{f,s,a,y}^w}{L_{f,s,a,y}^w + D_{f,s,a,y}^w}\right) \\
+    D_{f,s,a,y}^{w,o} &= C_{f,s,y}^{w,o} \left(\frac{D_{f,s,a,y}^w}{\sum_a{D_{f,s,a,y}^w}}\right)\left(\frac{L_{f,s,a,y}^w}{L_{f,s,a,y}^w + D_{f,s,a,y}^w}\right)
 \end{align}
 $$
 
@@ -131,8 +131,8 @@ This yields the numbers of over-quota marketable $L_{f,s,a,y}^{w,o}$ and non-mar
 
 $$
 \begin{align}
-N^{o,l}_{f,s,a} &= \frac{B^{o,l}_{f,s,a}}{w^l_{f,s,a}} \\
-N^{o,d}_{f,s,a} &= \frac{B^{o,d}_{f,s,a}}{w^{d*}_{f,s,a}}
+L^o_{f,s,a,y} &= \frac{L_{f,s,a,y}^{w,o}}{w^l_{f,s,a,y}} \\
+D^o_{f,s,a,y} &= \frac{D_{f,s,a,y}^{w,o}}{w^d_{f,s,a,y}}
 \end{align}
 $$
 
