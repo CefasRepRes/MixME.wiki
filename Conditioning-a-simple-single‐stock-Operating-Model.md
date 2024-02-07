@@ -163,7 +163,7 @@ Great! We have a complete Operating Model (and part of an Observation Error Mode
 
 MixME has a function that, given a conditioned Operating Model, will generate a complete set of generic inputs to MixME that can then be customised to suit any simulation requirements.
 
-I've specified two additional arguments. The 'management lag', the delay between specification and implementation of management targets, is zero, amd 'management type' is fixed catch.
+I've specified two additional arguments. The 'management lag', the delay between specification and implementation of management targets, is zero, and 'management type' is fixed catch. 
 
 ```{r}
 singlestock_MixME_input <- makeMixME(om = singlestock_MixME_om, 
@@ -197,8 +197,12 @@ We need to update some of the simulation and management settings, but it is also
   - **args** (`list`)
     - **sr_residuals** ()
     - **proc_res** ()
+    - **adviceType** (`character`)
+    - **effortType** (`character`)
+    - **exceptions** (`matrix`)
+    - **multiplier** (`matrix`)
 
-You may be thinking that forward projection module is not a part of the management procedure. You're absolutely correct! This is simply a convenient way to pass parameter noise to the operating model.
+You may be thinking that forward projection module is not a part of the management procedure. You're absolutely correct! However, this is a convenient way of clearly combining forward projection arguments that are then passed to the operating model. In fact, there are several important arguments that are related to assumptions about fleet effort dynamics that we will be examining in greater detail in the next tutorial.
 
 ## Customising management inputs
 
@@ -207,7 +211,7 @@ The snippet of code below shows the default arguments for the management module 
 - The harvest control rule parameterisation module is empty - again, this is fine for our basic simulation
 - The harvest control rule module specifies 1 tonne of catch for each stock - we will want to update this module.
 - Advice implementation system is empty - this is fine for our simulation
-- The forward projection module is empty
+- The forward projection module specifies the basis for management advice (catch or landings), the basis for quota-constraining fleet effort dynamics (effort constrained by most-limiting or least-limiting stock quota) and a couple of other arguments that we will discuss in a later tutorial. 
 
 A strength of MixME is that not every module is needed for each simulation. In this fixed catch management procedure, we don't need to parameterise a harvest control rule, catch targets don't typically need additional advice implementation (this becomes necessary when converting fishing mortality targets to catch targers, or if there is systematic deviation from the advised catch target).
 
