@@ -150,11 +150,14 @@ stk_oem <- FLStocks(lapply(mixedfishery_MixME_om$stks, function(x) {
 
 # Assemble simulation inputs
 
+In this tutorial we've specified an additional argument that we should discuss in the context of fleet dynamics in mixed fisheries systems. The 'effort_type' argument specifies how stock quotas constrain fleet effort dynamics. The default value for this argument ("min"), means that the fleets will stop fishing when the first quota is consumed. This means that the most-limiting stock constrains fleet activity. An alternative assumption is that fleets keep fishing until the last quota is consumed ("max"). This means that the least-limiting stock constrains fleet activity.
+
 ```{r}
 input <- makeMixME(om = mixedfishery_MixME_om, 
                    catch_obs = stk_oem, 
                    management_lag = 0, 
                    management_type = "fixedC", 
+                   effort_type = "min",
                    parallel = FALSE)
 
 ## Update observation arguments
