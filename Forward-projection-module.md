@@ -4,15 +4,15 @@ The forward projection module (**fwd**) is an object of class `mseCtrl` that con
 
 MixME makes use of the **args** slot of the `mseCtrl` object. There are six input arguments to the **fwd** module - some are optional and others are specified by default when assembling inputs using `makeMixME`. These defaults should work for most simulations but it is worth discussing each argument to explore the range of possible simulations that can be carried out with MixME.
 
-##*adviceType*
+## *adviceType*
 
-This argument is a `character`. Is management advice based on catch or landings?
+This argument is a `character` that specifies whether management advice based on catch or landings. Possible inputs are 'catch' or 'landings'.
 
-##*effortType*
+## *effortType*
 
-This argument is a `character`.
+This argument is a `character` that specifies whether fleet effort is constrained by the most-limiting ('min') or the least-limiting ('max') stock. Possible inputs are 'min' or 'max'.
 
-##*exceptions*##
+## *exceptions*
 
 This argument is a numeric `matrix` with stocks on rows and fleets on columns. Matrix elements are '1' or '0'.
 
@@ -20,7 +20,7 @@ This argument allows for exceptions to
 
 By default, all matrix elements are '1' - so all stocks are effort-limiting for all fleets that exploit them.
 
-##*multiplier*
+## *multiplier*
 
 This argument is a numeric `matrix` with stocks on rows and fleets on columns. Matrix elements are positive real numbers.
 
@@ -28,11 +28,11 @@ The argument allows for implementation error in application of catch advice in e
 
 By default, all matrix elements are '1' - so there is no implementation error for any stock or fleet.
 
-## sr_residuals
+## *sr_residuals*
 
 This argument is optional and takes the form of a named `list` of stocks. Each element is an `FLQuant` containing the pre-sampled multiplicative recruitment residuals for each year and iteration.
 
-##*proc_res*
+## *proc_res*
 
 This argument is not currently operational. 
 
