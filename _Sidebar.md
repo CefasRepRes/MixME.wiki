@@ -14,6 +14,7 @@
 5. [Stock estimation module]
 6. [Harvest control rule module]
 7. [Advice implementation module]
+8. [Forward projection module](https://github.com/CefasRepRes/MixME/wiki/Forward-projection-module)
 
 **Technical Manual**
 1. [Operating model](https://github.com/CefasRepRes/MixME/wiki/Operating-Model-equations)
