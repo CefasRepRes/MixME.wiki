@@ -150,8 +150,6 @@ stk_oem <- FLStocks(lapply(mixedfishery_MixME_om$stks, function(x) {
 
 # Assemble simulation inputs
 
-In this tutorial we've specified an additional argument that we should discuss in the context of fleet dynamics in mixed fisheries systems. The 'effort_type' argument specifies how stock quotas constrain fleet effort dynamics. The default value for this argument ("min"), means that the fleets will stop fishing when the first quota is consumed. This means that the most-limiting stock constrains fleet activity. An alternative assumption is that fleets keep fishing until the last quota is consumed ("max"). This means that the least-limiting stock constrains fleet activity.
-
 ```{r}
 input <- makeMixME(om = mixedfishery_MixME_om, 
                    catch_obs = stk_oem, 
@@ -174,6 +172,25 @@ input$args$iy
 ## Update fbar ranges
 input$args$frange$cod <- c("minfbar" = 2, "maxfbar" = 4)
 input$args$frange$had <- c("minfbar" = 3, "maxfbar" = 5)
+```
+
+In this tutorial we've specified an additional argument that we should discuss in the context of fleet dynamics in mixed fisheries systems. The 'effort_type' argument specifies how stock quotas constrain fleet effort dynamics. The default value for this argument ("min"), means that the fleets will stop fishing when the first quota is consumed. This means that the most-limiting stock constrains fleet activity. An alternative assumption is that fleets keep fishing until the last quota is consumed ("max"). This means that the least-limiting stock constrains fleet activity.
+
+This argument is passed to the forward projection module in the assembled MixME inputs ('effortType'). For now, we will be sticking with the assumption that effort is constrained by the most-limiting stock ("min"), but you might want to check whether management is robust to effort dynamics driven by the least-limiting stock ("max") in your own simulations.
+
+```{r}
+input$ctrl_obj$fwd@args$effortType
+```
+
+There are several other arguments in this module that are useful to know about:
+ - 'adviceType' defines where management considers quota to be consumed by the total catch or only the landed fraction. The argument takes 'catch' or 'landings' as inputs.
+ - 'exceptions' allows you to remove stocks . The argument takes the form of a matrix with stocks on rows and fleets on columns. Matrix elements take the values '1' or '0'. By default, all elements are '1' and changing the value to '0' means that the stock is no longer effort-limiting for that fleet. This is a powerful argument that allows you to build simulations where specific fleets target a single stock or are constrained by a select group of target species.
+ - 'multiplier' is a way of adding implementation error to the simulation. Specifically, it allows fleets to systematically deviate from quota restrictions by a specified fraction whilst tracking the original quota target. This is useful if we want to test the robustness of management to, say, a 10 % annual over-quota catch by one or more fleets. In this case, advice is not being altered to increase available quota, and performance statistics will report these additional catches as overfishing, but fleet effort dynamics will use the inflated over-quota catch target.
+
+```{r}
+input$ctrl_obj$fwd@args$adviceType
+input$ctrl_obj$fwd@args$exceptions
+input$ctrl_obj$fwd@args$multiplier
 ```
 
 # Run the simulation
