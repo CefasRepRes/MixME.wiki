@@ -6,17 +6,17 @@ MixME makes use of the **args** slot of the `mseCtrl` object. There are six inpu
 
 ## *adviceType*
 
-This argument is a `character` that specifies whether management advice based on catch or landings. Possible inputs are 'catch' or 'landings'.
+This argument is a `character` that specifies whether management advice based on catch or landings. Possible inputs are 'catch' or 'landings'. The default value for **adviceType** is 'catch'.
 
 ## *effortType*
 
-This argument is a `character` that specifies whether fleet effort is constrained by the most-limiting ('min') or the least-limiting ('max') stock. Possible inputs are 'min' or 'max'.
+This argument is a `character` that specifies whether fleet effort is constrained by the most-limiting ('min') or the least-limiting ('max') stock. Possible inputs are 'min' or 'max'. The default value for **effortType** is 'min'.
 
 ## *exceptions*
 
 This argument is a numeric `matrix` with stocks on rows and fleets on columns. Matrix elements are '1' or '0'.
 
-This argument allows for exceptions to 
+This argument allows for the exclusion of selected stocks from fleet effort optimisation. Stocks can be excluded from limiting the effort of a specific fleet or all fleets. This is a powerful argument that allows you to build simulations where specific fleets target a single stock or are constrained by a select group of target species. At least one stock must be limiting for each fleet.
 
 By default, all matrix elements are '1' - so all stocks are effort-limiting for all fleets that exploit them.
 
