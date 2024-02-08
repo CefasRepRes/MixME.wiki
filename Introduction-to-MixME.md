@@ -91,7 +91,6 @@ These take the form of a list with the following named elements:
   - *parallel*: `logical`. Should parallel processing be used?
   - *nworkers*: `integer`. The number of clusters used in parallel processing
   - *frange*: `list` with named elements corresponding to stocks. Each element is an integer vector containing the age ranges used to calculate mean fishing mortality
-  - *adviceType*: `character`. Is management advice based on catch or landings?
   - *adviceInit*: `list` with named elements corresponding to stocks. Each element is a numeric vector containing the management advice for each iteration
   - *maxRetry*: `integer`. The number of times the effort optimisation module should retry identification of choke-stocks
   - *seed*: `integer`. The seed for random number generation
