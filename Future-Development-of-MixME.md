@@ -26,12 +26,13 @@ A list of features to be added to MixME:
 
 ## Tutorials/Vignettes
 
- - Conditioning a simple operating model
- - Preparing a simple management procedure (fixed catch/fishing mortality rules)
- - Running a simple MixME simulation and exploring outputs
  - Conditioning an operating model with uncertainty
  - Preparing a custom management procedure
  - Running a full MSE in MixME
+
+## Other
+
+ - Unit-testing MixME functions using _testthat_
 
 # Completed Features
 
@@ -51,3 +52,9 @@ A list of features to be added to MixME:
 ## Parallelisation
 
  - _implement parallel processing_ - Parallelise over iteration. Optionally output progress from each cluster as a text file.
+
+## Tutorials/Vignettes
+
+ - Conditioning a simple operating model
+ - Preparing a simple management procedure (fixed catch/fishing mortality rules)
+ - Running a simple MixME simulation and exploring outputs
