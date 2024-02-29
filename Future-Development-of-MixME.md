@@ -3,8 +3,6 @@ A list of features to be added to MixME:
 
 ## Operating Model
 
- - _stock effort scenarios_ - Currently, fleet activity is limit to the first consumed quota. Extend this to allow users to define scenarios where fleet effort is the activity required to consume the quota for a named stock.
- - _implementation error_ - Allow systematic bias in implementation of catch advice
  - _effort-based management_ - Allow for F-based advice in stock projections
  data-limited stocks - Allow for additional population dynamics in the operating model (biomass-dynamics, fixed population)
  - _spatial division of catches_ - Allow for different stock dynamics, catchabilities, discarding behaviour, etc. in different areas.
@@ -36,6 +34,11 @@ A list of features to be added to MixME:
  - Running a full MSE in MixME
 
 # Completed Features
+
+## Operating Model
+
+ - _stock effort scenarios_ - Currently, fleet activity is limit to the first consumed quota. Extend this to allow users to define scenarios where fleet effort is the activity required to consume the quota for a named stock.
+ - _implementation error_ - Allow systematic bias in implementation of catch advice
 
 ## Operating Model / Management Procedure conditioning
 
