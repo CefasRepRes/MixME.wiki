@@ -134,7 +134,7 @@ omfwd <- FLasher::fwd(object    = singlestock_MixME_om$stks,
                       fishery   = singlestock_MixME_om$flts, 
                       control   = flasher_ctrl)
 
-## assign the 
+## assign the projected numbers
 singlestock_MixME_om$stks$had@n[,ac(iy)] <- omfwd$biols$had@n[,ac(iy)]
 ```
 
