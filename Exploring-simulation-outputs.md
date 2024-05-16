@@ -122,6 +122,7 @@ Constraining cod and haddock catches to 1000 tonnes each allowed both stocks to 
 Updating the management procedure is as simple as changing the catch target in the simulation inputs and rerunning MixME.
 
 ```{r}
+input <- mixedfishery_MixME_input
 input$ctrl_obj$hcr@args$ctrg$cod <- 10000
 input$ctrl_obj$hcr@args$ctrg$had <- 1000
 
