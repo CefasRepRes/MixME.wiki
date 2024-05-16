@@ -66,7 +66,7 @@ stk_oem <- FLStocks(lapply(mixedfishery_MixME_om$stks, function(x) {
   catch <- sapply(mixedfishery_MixME_om$flts, function(y) which(names(y) %in% name(x)))
   
   ## coerce to FLStock
-  xx <- as.FLStock(x, mixedfishery_MixME_om$flts, catch = catch)
+  xx <- as.FLStock(x, mixedfishery_MixME_om$flts, full = FALSE, catch = catch)
   
   ## remove excess data
   stock.n(xx)[] <- NA
