@@ -141,7 +141,6 @@ stk_oem <- FLStocks(lapply(mixedfishery_MixME_om$stks, function(x) {
   ## remove excess data
   stock.n(xx)[] <- NA
   stock(xx)[]   <- NA
-  harvest(xx)[] <- NA
   
   ## return result
   return(xx)
