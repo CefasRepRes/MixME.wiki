@@ -88,6 +88,7 @@ These take the form of a list with the following named elements:
   - *iy*: `integer`. The initial simulation year
   - *management_lag*: `integer`. The lag between the development and implementation of management advice
   - *frq*: `integer`. The duration of management advice
+  - *popType*: `integer` vector with named elements corresponding to stocks. Each element is an integer code for the type of population model for the stock. 0 = age-structured dynamics, 1 = biomass dynamics, 2 = fixed populations. Biomass dynamics are not yet implemented in MixME.
   - *parallel*: `logical`. Should parallel processing be used?
   - *nworkers*: `integer`. The number of clusters used in parallel processing
   - *frange*: `list` with named elements corresponding to stocks. Each element is an integer vector containing the age ranges used to calculate mean fishing mortality
